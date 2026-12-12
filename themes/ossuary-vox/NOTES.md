@@ -1,0 +1,57 @@
+# Working notes: OSSUARY VOX IX
+
+These notes keep the decisions, discoveries, progress and open work in one place, so any session can pick the project up.
+
+## Identity (decided)
+- **Fiction:** the Ordo Telemetriae, 1974. A reliquary receiver built in an ossuary chapel to catch the "Vox Mortuorum", the voices of the dead in radio static (an electronic-voice-phenomenon research cult).
+- **Concept:** chosen out of 8 candidates; see [research/CONCEPTS.md](research/CONCEPTS.md).
+- **Palette:** bone, silver, void black. **Sanctuary red** means "alive" (play, active, toggled on). **Ectoplasm green** is used only for signals (digits, lettering, trace).
+- **Composition:**
+  - spine as the title bar
+  - a spire rising through the spine
+  - a reliquary on the left holding the crystal oculus
+  - silver cases hung from the spine on struts
+  - a femur as the seek bar, with a tendon running through it
+  - transport keys strung on sinew like a second spine
+  - ribs hanging below the keys
+  - the Order's halo, bottom right
+- **Asymmetry:** the heavy reliquary sits on the left and the ribs taper to the right.
+
+## Technical discoveries (verified)
+- **The base skin is only a spec.** `base-2.91.wsz` has 29 files, all 8 bpp, many RLE8. See [research/INVENTORY.md](research/INVENTORY.md).
+- **Why the earlier "ABYSS build002" attempt failed.** Every bitmap was byte-for-byte the base skin. Only `REGION.TXT` and `VISCOLOR.TXT` differed, and its region only shaved a few corner pixels, so the shape was invisible against unchanged base art.
+- **WACUP does apply region.txt.** It is verified on the live window with `GetWindowRgn`: the region is COMPLEXREGION with 6,997 transparent pixels. It matches our polygons to within 274 px, all along slanted edges where GDI rasterizes diagonals slightly differently. There is no WACUP toggle for regions. Opacity is a different, whole-window feature.
+- **Region rules from the base skin's own region notes:**
+  - each PointList must be on one line;
+  - only the first definition of a section is used;
+  - coordinates are pixel corners (0..275, 0..116).
+- **Our region is designed to be robust:**
+  - polygons never overlap, and holes are split along vertical seams, so ALTERNATE and WINDING give the same result (verified: 0 px difference);
+  - it is about 330 points after Douglas-Peucker. That is close to the largest known-good real skin (Microchip, 349 points), so we stay below unknown line-length limits.
+- **WACUP's song-title font.** WACUP may draw the main title with a system font instead of text.bmp, depending on a preference. The kbps and kHz fields always use text.bmp, verified during playback.
+- **Playback check in WACUP:** relic digits, the play-lamp indicator, STEREO lit, kbps/kHz lettering and visualizer colours all render.
+- **Volume while testing:** WACUP resets its volume when a file is opened from the command line. Mute after playback has started, not before.
+- **Glass must stay flat.** Digits, text and the visualizer are opaque sprites drawn over the crystal, so the glass renders with a fixed view vector and has no noise. The build asserts this: max deviation 0 in the marquee sample.
+- **Opaque sprites.** All classic sprites are opaque rectangles with no transparency, which is why sprites are cut from full-window renders of each state.
+
+## Tooling
+- **Blender isn't installed** (searched the whole C: drive). The relief renderer covers this skin, which is essentially bas-relief seen from the front. Blender would only help for free-standing sculpted props.
+- **No Pillow-incompatible BMPs.** Our output is 24-bit BI_RGB. Base-skin RLE8 files were read with Python's zipfile and header parsing only.
+
+## Progress
+- [x] Concepts, selection, palette
+- [x] Relief renderer, materials calibrated (`previews/material_test_*`)
+- [x] Main window: all sprites, states, digits, text, viscolor, pledit.txt colours, region
+- [x] Packaged `.wsz`; tested in WACUP for the region, idle state and playback state
+- [ ] Main window art pass 2:
+  - richer ornament on the large silver cases (engraved scrollwork)
+  - stronger ribs
+  - clutterbar letters
+  - the shade-bar caps need glyphs; the pressed unshade is only a darkened cap
+- [ ] [WindowShade] region (the shaded main bar is a plain rectangle now)
+- [ ] Equalizer (`eqmain.bmp`, `eq_ex.bmp`, [Equalizer] and [EqualizerWS] regions). Concept: the "choir of frequencies", a row of ten finger bones on calibrated reliquary rails.
+- [ ] Playlist (`pledit.bmp`). Concept: the Order's catalogue of recordings, an archive case with an ossuary-shelf frame.
+- [ ] `gen.bmp`, `genex.bmp`, `video.bmp`, so plugin windows such as Big Clock and Waveform Seeker don't keep base art
+- [ ] Cursors (`*.cur`): a bone stylus pointer, plus a sinew/hook for resize
+- [ ] Shade mode verified in WACUP
+- [ ] Pressed states verified in WACUP. Sprites are verified in the skinbench previewer; the real GUI needs clicking.

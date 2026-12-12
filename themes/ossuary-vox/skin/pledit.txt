@@ -1,0 +1,6 @@
+[Text]
+Normal=#8FD9B6
+Current=#FF5A48
+NormalBG=#07090A
+SelectedBG=#2A1012
+Font=Lucida Console

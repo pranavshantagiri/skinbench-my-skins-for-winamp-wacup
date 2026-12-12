@@ -1,0 +1,24 @@
+16,22,22, // background
+14,34,28, // grid dots
+232,255,244, // spectrum row 0
+207,234,222, // spectrum row 1
+188,219,207, // spectrum row 2
+172,205,192, // spectrum row 3
+156,192,179, // spectrum row 4
+141,180,167, // spectrum row 5
+127,168,155, // spectrum row 6
+114,157,143, // spectrum row 7
+100,146,132, // spectrum row 8
+87,136,121, // spectrum row 9
+75,125,110, // spectrum row 10
+62,115,99, // spectrum row 11
+50,105,89, // spectrum row 12
+38,95,79, // spectrum row 13
+26,85,68, // spectrum row 14
+15,76,59, // spectrum row 15
+214,255,236, // trace 1
+150,236,200, // trace 2
+95,216,168, // trace 3
+52,150,116, // trace 4
+28,92,72, // trace 5
+255,59,42, // peaks
