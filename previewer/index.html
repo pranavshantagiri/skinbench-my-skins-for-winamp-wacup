@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>skinbench previewer</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">skinbench <span>previewer</span></div>
+
+  <div class="group">
+    <button id="btn-open" title="Open a .wsz/.zip or loose skin files (Ctrl+O)">Open…</button>
+    <button id="btn-folder" title="Load a folder of loose skin files">Folder…</button>
+    <button id="btn-watch" title="Pick a folder and reload whenever a file in it changes">Watch folder</button>
+    <button id="btn-audio" title="Play a local audio file through the skin">Audio…</button>
+  </div>
+
+  <div class="group">
+    <label for="zoom-preset">Zoom</label>
+    <select id="zoom-preset">
+      <option value="1">1x</option>
+      <option value="1.5">1.5x</option>
+      <option value="1.75">1.75x</option>
+      <option value="2">2x</option>
+      <option value="3">3x</option>
+      <option value="custom">custom</option>
+    </select>
+    <input id="zoom-num" type="number" min="0.25" max="8" step="0.05" title="Free zoom factor">
+    <select id="zoom-mode" title="CSS px: zoom is in CSS pixels (scaled again by Windows DPI). Device px: zoom is in physical screen pixels.">
+      <option value="css">CSS px</option>
+      <option value="device">device px</option>
+    </select>
+    <label class="check" title="Bilinear stretch, like Windows DPI virtualisation of a non-DPI-aware app"><input id="smooth" type="checkbox"> smooth</label>
+    <span id="dpr-info" class="muted"></span>
+  </div>
+
+  <div class="group">
+    <label for="bg-select">Background</label>
+    <select id="bg-select">
+      <option value="checker">checker</option>
+      <option value="black">black</option>
+      <option value="white">white</option>
+      <option value="teal">teal</option>
+      <option value="custom">custom</option>
+    </select>
+    <input id="bg-color" type="color" value="#3a4a5a" title="Custom background colour">
+    <button id="btn-export" title="Save the current composition as PNG (Ctrl+S)">Export PNG</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section id="stage-wrap" class="bg-checker">
+    <div id="stage"></div>
+    <div id="empty" class="empty">
+      <div class="empty-box">
+        <h1>Drop a skin here</h1>
+        <p>.wsz or .zip, a folder of loose BMPs, or paste a file.</p>
+        <p class="muted">Use <b>Watch folder</b> to reload automatically while you edit the bitmaps.</p>
+      </div>
+    </div>
+    <div id="drop-overlay" class="drop-overlay"><div>Drop to load</div></div>
+  </section>
+
+  <aside class="side">
+    <nav class="tabs">
+      <button data-tab="lint" class="on">Lint <span id="lint-count" class="badge"></span></button>
+      <button data-tab="sprites">Sprites</button>
+      <button data-tab="state">State</button>
+      <button data-tab="help">Keys</button>
+    </nav>
+    <div class="panel on" id="panel-lint"><div id="lint-list" class="lint-list"><p class="muted">No skin loaded.</p></div></div>
+    <div class="panel" id="panel-sprites">
+      <div class="row">
+        <select id="insp-bmp"></select>
+        <select id="insp-scale" title="Inspector zoom">
+          <option value="0">fit</option><option value="1">1x</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="6">6x</option>
+        </select>
+        <label class="check"><input id="insp-labels" type="checkbox" checked> labels</label>
+      </div>
+      <div id="insp-info" class="muted small"></div>
+      <div id="insp-scroll" class="insp-scroll"><canvas id="insp-canvas"></canvas></div>
+      <div id="insp-hover" class="small mono"></div>
+    </div>
+    <div class="panel" id="panel-state"><div id="state-form"></div></div>
+    <div class="panel" id="panel-help">
+      <table class="keys small">
+        <tr><td>Z X C V B</td><td>prev / play / pause / stop / next</td></tr>
+        <tr><td>S / R</td><td>shuffle / repeat</td></tr>
+        <tr><td>G / E</td><td>show/hide equalizer / playlist</td></tr>
+        <tr><td>W</td><td>windowshade the active window</td></tr>
+        <tr><td>I</td><td>cycle titlebars: auto / all active / all inactive</td></tr>
+        <tr><td>P</td><td>show all pressed sprites</td></tr>
+        <tr><td>F</td><td>freeze animation</td></tr>
+        <tr><td>O</td><td>region outline</td></tr>
+        <tr><td>H</td><td>show hit areas</td></tr>
+        <tr><td>1 2 3 4 5</td><td>zoom 1x / 1.5x / 1.75x / 2x / 3x</td></tr>
+        <tr><td>+ / -</td><td>zoom in / out by 0.25</td></tr>
+        <tr><td>Ctrl+O</td><td>open skin</td></tr>
+        <tr><td>Ctrl+S</td><td>export PNG</td></tr>
+        <tr><td>Shift+click vis</td><td>cycle oscilloscope style</td></tr>
+      </table>
+      <p class="muted small">Windows drag by their title bars (main window: anywhere on the body) and snap to each other. Double-click a title bar to windowshade. Drag the playlist's bottom-right corner to resize.</p>
+    </div>
+  </aside>
+</main>
+
+<footer class="status">
+  <span id="status-skin">no skin</span>
+  <span id="status-watch"></span>
+  <span id="status-msg" class="muted"></span>
+</footer>
+
+<input id="file-skin" type="file" accept=".wsz,.zip,.bmp,.txt,.cur" multiple hidden>
+<input id="file-folder" type="file" webkitdirectory multiple hidden>
+<input id="file-audio" type="file" accept="audio/*,.mp3,.ogg,.wav,.flac,.m4a,.opus" hidden>
+
+<script src="js/core.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/bmp.js"></script>
+<script src="js/textcfg.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/skin.js"></script>
+<script src="js/lint.js"></script>
+<script src="js/state.js"></script>
+<script src="js/render/region.js"></script>
+<script src="js/render/gfx.js"></script>
+<script src="js/vis.js"></script>
+<script src="js/windows/main.js"></script>
+<script src="js/windows/eq.js"></script>
+<script src="js/windows/playlist.js"></script>
+<script src="js/render/stage.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/input.js"></script>
+<script src="js/watch.js"></script>
+<script src="js/ui/drop.js"></script>
+<script src="js/ui/toolbar.js"></script>
+<script src="js/ui/lintpanel.js"></script>
+<script src="js/ui/inspector.js"></script>
+<script src="js/ui/statepanel.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
