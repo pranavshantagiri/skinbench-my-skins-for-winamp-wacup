@@ -1,0 +1,5 @@
+*.bmp binary
+*.wsz binary
+*.cur binary
+*.png binary
+*.txt text eol=crlf

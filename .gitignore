@@ -1,0 +1,10 @@
+﻿# third-party skins used for local testing only; never commit them
+samples/
+# reference skins (Winamp base skin etc.) are copyrighted; keep local
+themes/*/reference/
+# heavy or generated working files
+themes/*/art/renders/cache/
+out/
+node_modules/
+__pycache__/
+*.blend1
