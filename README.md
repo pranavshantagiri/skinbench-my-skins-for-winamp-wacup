@@ -57,7 +57,7 @@ themes/<theme-name>/
 
 Steps:
 
-1. **Create the folder.** Use a lowercase name with dashes, for example `themes/ossuary-vox/`.
+1. **Create the folder.** Number it in the order the skins are made, then a lowercase name with dashes, for example `themes/03-next-skin/`.
 2. **Work on the loose files in `skin/`.** Keep the previewer open with *Watch folder* pointed at that folder, so every save shows up immediately. Fix whatever the lint panel complains about.
 3. **Package it.** A `.wsz` is just a zip of the files in `skin/`, with no subfolder inside. Put the result in `dist/`. If the theme has a build script, it should do this step itself.
 4. **Test in WACUP.** Copy the `.wsz` into WACUP's `Skins` folder and check the things a browser can't prove: the window shape, cursors and real playback. Write down what you verified in `NOTES.md`.
@@ -69,10 +69,10 @@ Rules:
 
 ## Themes
 
-| Theme | Status | |
-|---|---|---|
-| [OSSUARY VOX IX](themes/ossuary-vox/) | All windows: main, EQ, playlist, plugin, video, cursors | A reliquary receiver from a bone chapel, built to hear voices in the static |
-| [VESPERTINE](themes/vespertine/) | Freeform modern skin (WACUP / Winamp 5): shaped player with EQ, shade mode, painted playlist, library and plugin frames, cursors | A bat-wing gothic reliquary in black iron, gold and crimson |
+| # | Theme | Status | |
+|---|---|---|---|
+| 01 | [OSSUARY VOX IX](themes/01-ossuary-vox/) | All windows: main, EQ, playlist, plugin, video, cursors | A reliquary receiver from a bone chapel, built to hear voices in the static |
+| 02 | [VESPERTINE](themes/02-vespertine/) | Freeform modern skin (WACUP / Winamp 5): shaped player with EQ, shade mode, painted playlist, library and plugin frames, cursors | A bat-wing gothic reliquary in black iron, gold and crimson |
 
 ## Repo layout
 

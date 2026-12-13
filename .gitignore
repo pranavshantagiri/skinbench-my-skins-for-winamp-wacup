@@ -10,5 +10,5 @@ __pycache__/
 *.blend1
 
 # VESPERTINE: recoloured copies of WACUP's bundled Winamp Modern frames are generated at build time
-themes/vespertine/skin/VESPERTINE/wm/
-themes/vespertine/dist/
+themes/02-vespertine/skin/VESPERTINE/wm/
+themes/02-vespertine/dist/
