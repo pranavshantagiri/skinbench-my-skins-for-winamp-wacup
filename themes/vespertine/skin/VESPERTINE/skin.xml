@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <WasabiXML version="1.35">
   <skininfo>
-    <version>1.0</version>
+    <version>2.0</version>
     <name>VESPERTINE</name>
-    <comment>A freeform gothic reliquary in black lacquer, gold and silver. The playlist and library windows use WACUP's bundled Winamp Modern frames.</comment>
+    <comment>A freeform gothic bat-wing reliquary in black iron, gold and crimson.</comment>
     <author>cubert3</author>
   </skininfo>
 
-  <include file="wm/xml/color-presets.xml"/>
   <include file="wm/xml/system-colors.xml"/>
   <include file="wm/standardframe/standardframe.xml"/>
   <include file="wm/titlebar/titlebar.xml"/>
