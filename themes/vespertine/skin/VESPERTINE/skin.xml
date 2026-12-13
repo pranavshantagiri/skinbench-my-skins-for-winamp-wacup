@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<WasabiXML version="1.35">
+  <skininfo>
+    <version>1.0</version>
+    <name>VESPERTINE</name>
+    <comment>A freeform gothic reliquary in black lacquer, gold and silver. The playlist and library windows use WACUP's bundled Winamp Modern frames.</comment>
+    <author>cubert3</author>
+  </skininfo>
+
+  <include file="../Winamp Modern/xml/color-presets.xml"/>
+  <include file="../Winamp Modern/xml/system-colors.xml"/>
+  <include file="../Winamp Modern/standardframe/standardframe.xml"/>
+  <include file="../Winamp Modern/titlebar/titlebar.xml"/>
+  <include file="player.xml"/>
+  <include file="../Winamp Modern/xml/pledit.xml"/>
+  <include file="../Winamp Modern/xml/ml.xml"/>
+  <include file="../Winamp Modern/xml/vis.xml"/>
+  <include file="../Winamp Modern/xml/video.xml"/>
+  <include file="../Winamp Modern/xml/albumart.xml"/>
+  <include file="../Winamp Modern/xml/notifier.xml"/>
+  <include file="../Winamp Modern/about/about.xml"/>
+  <include file="../Winamp Modern/xml/tooltips.xml"/>
+</WasabiXML>

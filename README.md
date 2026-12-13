@@ -72,6 +72,7 @@ Rules:
 | Theme | Status | |
 |---|---|---|
 | [OSSUARY VOX IX](themes/ossuary-vox/) | All windows: main, EQ, playlist, plugin, video, cursors | A reliquary receiver from a bone chapel, built to hear voices in the static |
+| [VESPERTINE](themes/vespertine/) | Freeform modern skin (WACUP / Winamp 5): main player with built-in EQ | A gothic reliquary with crimson bat wings, black lacquer and gold |
 
 ## Repo layout
 
