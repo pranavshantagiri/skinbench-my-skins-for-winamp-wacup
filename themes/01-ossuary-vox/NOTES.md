@@ -7,15 +7,22 @@ These notes keep the decisions, discoveries, progress and open work in one place
 - **Concept:** chosen out of 8 candidates; see [research/CONCEPTS.md](research/CONCEPTS.md).
 - **Palette:** bone, silver, void black. **Sanctuary red** means "alive" (play, active, toggled on). **Ectoplasm green** is used only for signals (digits, lettering, trace).
 - **Composition:**
-  - spine as the title bar
-  - a spire rising through the spine
+  - one solid iron body that everything is mounted on
+  - a sinew cord with domed rivet studs as the title bar, with a spire rising through it
   - a reliquary on the left holding the crystal oculus
-  - silver cases hung from the spine on struts
+  - silver cases for the marquee, bitrate, rate, channels and levels
   - a femur as the seek bar, with a tendon running through it
-  - transport keys strung on sinew like a second spine
-  - ribs hanging below the keys
+  - transport keys strung on sinew
   - the Order's halo, bottom right
-- **Asymmetry:** the heavy reliquary sits on the left and the ribs taper to the right.
+- **Asymmetry:** the heavy reliquary sits on the left.
+- **Legibility pass:** the first version hung its cases from the spine on bone struts and had ribs, spiked vertebrae and sinew discs everywhere. That read as clutter at 1x. Now:
+  - the body is one solid plate;
+  - the title bars use rivet studs;
+  - the struts, ribs and arching bone are gone;
+  - labels are bone-white on a drop shadow;
+  - the 5x6 text font has no halo, so its pixels stay crisp;
+  - the digits are brighter with fainter ghost segments;
+  - the playlist uses Segoe UI in a brighter green.
 
 ## Technical discoveries (verified)
 - **The base skin is only a spec.** `base-2.91.wsz` has 29 files, all 8 bpp, many RLE8. See [research/INVENTORY.md](research/INVENTORY.md).

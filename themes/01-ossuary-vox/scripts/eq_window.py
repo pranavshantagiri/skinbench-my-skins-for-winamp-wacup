@@ -125,13 +125,12 @@ def build(state=None):
     st.update(state or {})
     P, ON = st['pressed'], st['on']
     sc = Scene(W, H, seed=23)
+    sc.rect(0.5, 1.5, 274.5, 115.5, r=4.5, mat=IRON, height=1.2, profile='bevel', bevel=1.2)   # solid body
     title_bar(sc, st['active'], P)
 
-    # ---- body: a reliquary case hung from the spine
+    # ---- body: the reliquary case
     body = [(1, 108), (1, 19), (5, 15), (270, 15), (274, 19), (274, 104), (268, 108)]
     sc.poly(body, mat=SILVER, height=3.0, profile='bevel', bevel=1.4)
-    for x, top in ((30, 11), (120, 11.5), (182, 11.5), (262, 11)):          # struts from the spine
-        sc.tube([(x, top), (x + 0.4, 14), (x + 0.8, 17.5)], 1.4, 1.8, BONE, flat=0.95)
     # control strip
     sc.rect(4, 16.2, 271, 32.4, r=2.0, mat=SILVER, height=0.7, mode='carve', profile='bevel', bevel=0.6)
     sc.tube([(6, 33.4), (269, 33.4)], 0.55, mat=GOLD, flat=1.0, base=2.4)

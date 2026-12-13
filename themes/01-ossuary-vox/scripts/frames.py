@@ -6,7 +6,7 @@ so each is rendered as one *virtual window* whose repeating parts are exactly
 periodic (geometry and noise; see Scene.tileable). Every sprite is then cut from
 the virtual window, so corners, tiles and fillers join without seams.
 
-The frame language follows the main window: a vertebral spine on a sinew cord
+The frame language follows the main window: rivet studs on a sinew cord
 for the top bar, bone pillars down the sides, a silver reliquary case along the
 bottom, glass wherever the player draws text.
 """
@@ -18,14 +18,12 @@ from eq_window import cap_glyph
 # ------------------------------------------------------------------ shared parts
 
 def top_bar(sc, x0, x1, y_cord=9.5, period=25, active=True, skip=()):
-    """Sinew cord with one vertebra per tile, and the silver lip under it."""
+    """Sinew cord with one rivet stud per tile, and the silver lip under it."""
     sc.tube([(x0, y_cord), (x1, y_cord)], 1.5, mat=SINEW, flat=0.9)
     for cx in np.arange(x0 + period / 2, x1, period):
         if any(a <= cx <= b for a, b in skip):
             continue
         mw.vertebra(sc, cx, y_cord - 0.2, lean=-1.4, scale=0.86)
-        for dx in (-5.6, 5.6):
-            sc.ellipse(cx + dx, y_cord, 1.2, 2.4, mat=SINEW, height=1.9, profile='round', bevel=None)
         if active:
             sc.glow(sc.mask_rect(cx + 7.6, y_cord - 0.6, cx + 8.8, y_cord + 0.6), mw.RED * 0.45, 1.0, 1.4)
 

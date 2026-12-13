@@ -3,14 +3,13 @@
 The functional rectangles come from docs/SKIN-FORMAT.md (the classic layout is
 fixed); the anatomy is arranged around them:
 
-  spine        title bar: a vertebral column on a sinew cord; processes break the top edge
+  body         one solid iron plate; everything below is mounted on it (legibility pass)
+  spine        title bar: rivet studs on a sinew cord
   spire        the reliquary head's gothic gable rises THROUGH the spine
   reliquary    silver case on the left holding the crystal oculus (time + trace)
   cases        small silver reliquary cases for marquee / bitrate / channels / levels
-  struts       bones that hang the cases from the spine, with open air between them
   femur        the seek bar is a hollowed long bone with a tendon running through it
   coccyx       transport keys strung like a second spine on sinew discs
-  ribs         hang under the keys with real gaps (region.txt)
   sigil        the Order's halo, bottom right
 """
 import numpy as np
@@ -64,15 +63,11 @@ def glyph_polys(name, x, y, w, h):
     return []
 
 
-def vertebra(sc, x, y, lean, scale=1.0):
+def vertebra(sc, x, y, lean=0.0, scale=1.0):
+    """Title-bar stud: a domed silver rivet with a gold boss (was a spiked vertebra; cleaner and calmer)."""
     k = scale
-    sc.tube([(x, y - 1.5), (x + lean * 0.5, y - 4.5), (x + lean, y - 8.0 * k)], 1.7 * k, 0.8 * k, BONE, flat=0.9)   # spinous process
-    sc.tube([(x - 2, y + 1), (x - 5.2 * k, y + 2.8), (x - 6.4 * k, y + 4.4)], 1.2 * k, 0.5 * k, BONE, flat=0.9)      # transverse
-    sc.tube([(x + 2, y + 1), (x + 5.2 * k, y + 2.8), (x + 6.4 * k, y + 4.4)], 1.2 * k, 0.5 * k, BONE, flat=0.9)
-    # centrum: a short drum, wider than tall, with flared end plates
-    sc.rect(x - 4.4 * k, y - 3.6 * k, x + 4.4 * k, y + 3.8 * k, r=2.6 * k, mat=BONE, height=3.2 * k, profile='round', bevel=2.6 * k, base=0.4)
-    sc.tube([(x - 4.2 * k, y - 3.2 * k), (x + 4.2 * k, y - 3.2 * k)], 0.9 * k, mat=BONE, flat=0.8, base=1.6)
-    sc.tube([(x - 4.2 * k, y + 3.4 * k), (x + 4.2 * k, y + 3.4 * k)], 0.9 * k, mat=BONE, flat=0.8, base=1.6)
+    sc.ellipse(x, y, 3.0 * k, 3.0 * k, mat=SILVER, height=2.2 * k, profile='round', bevel=None)
+    sc.ellipse(x, y, 1.3 * k, 1.3 * k, mat=GOLD, height=2.8 * k, profile='round', bevel=None)
 
 
 def build(state=None):
@@ -80,6 +75,9 @@ def build(state=None):
     st.update(state or {})
     P, ON = st['pressed'], st['on']
     sc = Scene(W, H, seed=11)
+    # one solid iron body: the window reads as a single instrument instead of parts hung on bones
+    sc.rect(0.5, 1.5, 274.5, 115.5, r=4.5, mat=IRON, height=1.2, profile='bevel', bevel=1.2)
+    sc.rect(2.2, 3.2, 272.8, 113.8, r=3.5, mat=IRON, height=0.3, mode='carve', profile='flat')
 
     # ======================= SPINE =======================
     sc.tube([(2, 8.8), (272, 8.8)], 1.5, mat=SINEW, flat=0.9)
@@ -87,9 +85,6 @@ def build(state=None):
         vertebra(sc, x, 8.6, lean=+1.8 if x < 54 else -1.8)
     for x in VERT_RIGHT:
         vertebra(sc, x, 8.6, lean=-1.8)
-    for x in VERT_LEFT + VERT_RIGHT:                     # intervertebral discs
-        for dx in (-5.6, 5.6):
-            sc.ellipse(x + dx, 8.8, 1.3, 2.6, mat=SINEW, height=2.0, profile='round', bevel=None)
     # title plaque, gold rivets
     sc.rect(*PLAQUE, r=2.5, mat=SILVER, height=2.8, bevel=1.0)
     sc.rect(98, 4, 178, 12, r=1.5, mat=IRON, height=0.7, mode='carve')
@@ -124,12 +119,6 @@ def build(state=None):
     # ======================= RELIQUARY + SPIRE =======================
     head = [(1, 73), (1, 22), (8, 17), (44, 17), (49, 12), (54, 0.2), (59, 12), (64, 17), (102, 17), (108, 22), (108, 70)]
     sc.poly(head, mat=SILVER, height=3.2, profile='bevel', bevel=1.5)
-    # crockets: little curled bone leaves climbing the spire
-    for t in np.linspace(0.18, 0.86, 5):
-        for (ax, ay, bx_, by_) in ((44, 17, 54, 0.2), (64, 17, 54, 0.2)):
-            px, py = ax + (bx_ - ax) * t, ay + (by_ - ay) * t
-            sgn = -1 if ax < 54 else 1
-            sc.tube([(px, py), (px + sgn * 1.9, py - 0.6), (px + sgn * 2.2, py - 1.9)], 1.0, 0.45, BONE, flat=0.9, base=2.2)
     # spire tracery: lancet slit with the sanctuary lamp
     sc.poly([(52.2, 15.5), (52.2, 9.5), (54, 6.0), (55.8, 9.5), (55.8, 15.5)], mat=IRON, height=1.4, mode='carve', profile='bevel', bevel=0.5)
     lamp = sc.ellipse(54, 11.2, 1.3, 1.9, mat=GLASS, height=0.4, mode='add')
@@ -153,9 +142,6 @@ def build(state=None):
             core = sc.ellipse(cx_ + cw / 2, cy_ + ch / 2, 1.1, 1.0, mat=GLASS, height=0.4, mode='carve')
             sc.glow(core, RED * 0.9, 1.0, 0.25)
 
-    # ======================= STRUTS (open air between them) =======================
-    for x, top in ((112, 13.5), (140, 13.5), (168, 13.5), (196, 12), (224, 12), (250, 11), (267, 10)):
-        sc.tube([(x, top), (x + 0.6, 18), (x + 1.2, 23.5)], 1.6, 2.1, BONE, flat=0.95)
 
     # ======================= CASES =======================
     def case(a, b, c, d, glass=None, r=2.2):
@@ -181,9 +167,7 @@ def build(state=None):
     for key, (a, b, c, d) in (('mono', MONO), ('stereo', STEREO)):
         sc.rect(a + 1.4, b + 1.4, a + c - 1.4, b + d - 1.4, r=1, mat=IRON, height=1.0, mode='carve', profile='bevel', bevel=0.5)
         sc.rect(a + 2.2, b + 2.2, a + c - 2.2, b + d - 2.2, r=0.8, mat=GLASS, height=0, mode='set', profile='flat', base=1.6)
-    # rib arching through the open window between the bitrate and channel cases
-    sc.tube([(186, 40.5), (198, 45.5), (210, 52)], 1.7, 1.3, BONE, flat=0.95)
-    sc.tube([(186, 50), (196, 52.5), (210, 54.5)], 1.3, 1.0, BONE, flat=0.95)
+    case(186.5, 38.6, 209.5, 54)                     # filler case where the arching rib used to be
     # level rail: volume + balance channels, then EQ / PL
     case(105, 55, 217.5, 71.5)
     for (a, b, c, d) in (VOL, BAL):
@@ -213,8 +197,6 @@ def build(state=None):
 
     # ======================= COCCYX: transport keys on sinew =======================
     sc.tube([(9, 97.5), (160, 97.5)], 1.4, mat=SINEW, flat=0.9)
-    for xx in (39, 62, 85, 108, 130, 158):                                          # discs between keys
-        sc.ellipse(xx + (3 if xx in (130, 158) else 0), 97.5, 2.2, 5.0, mat=SINEW, height=2.4, profile='round', bevel=None)
     for name, (x, y, w, h) in BTN.items():
         dn = name in P
         sc.rect(x + 0.6, y + 0.4, x + w - 0.6, y + h - 0.4, r=3.4, mat=SILVER, height=3.2, profile='bevel', bevel=1.1)
@@ -247,19 +229,6 @@ def build(state=None):
             sc.glow(lamp, RED, 1.0, 0.9)
         if dn:
             sc.glow(g, RED * 0.6, 1.0, 0.8)
-    # ligaments tying the key row to the femur (open slits between them)
-    for xx in (27, 73, 119, 147, 187, 224):
-        sc.tube([(xx, 83), (xx, 89.5)], 1.2, 1.4, SINEW, flat=0.9)
-
-    # ======================= RIBS =======================
-    # ribs: fewer and heavier, sweeping back toward the reliquary (left-heavy asymmetry)
-    ribs = [(24, 11.0, 7.5), (44, 11.0, 7.0), (64, 11.0, 6.5), (84, 10.5, 6.0), (104, 10.0, 5.5),
-            (124, 9.5, 5.0), (146, 9.0, 4.5), (172, 8.5, 4.0), (194, 7.5, 3.5), (216, 6.5, 3.0)]
-    for x, ln, sweep in ribs:
-        tip_y = min(115.2, 104.5 + ln)
-        sc.tube([(x + 2, 103.5), (x - sweep * 0.25, 104.5 + ln * 0.55), (x - sweep, tip_y)], 2.1, 0.55, BONE, flat=0.95)
-    sc.tube([(4.6, 84), (9, 89), (14, 90)], 1.6, 1.0, BONE, flat=0.9)                  # claw of the pillar
-
     # ======================= SIGIL =======================
     cx, cy = 258, 99
     sc.tube([(268, 82), (266, 86)], 1.5, 1.2, SINEW, flat=0.9)

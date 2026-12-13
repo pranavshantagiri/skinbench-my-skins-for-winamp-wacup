@@ -22,8 +22,8 @@ NAME = 'OSSUARY_VOX_IX'
 
 ECTO_FG = (196, 250, 224)
 ECTO_SH = (38, 104, 80)
-ENGRAVE = (22, 24, 26)
-ENGRAVE_HI = (150, 156, 158)
+ENGRAVE = (228, 222, 200)         # bone-white lettering
+ENGRAVE_HI = (8, 8, 10)           # drop shadow
 
 log = []
 
@@ -118,7 +118,7 @@ def make_text_bmp(bg):
     halo &= ~lit
     for ry in (6, 12):
         halo[ry, :] = False
-    a[halo] = (np.array(bg) * 0.4 + np.array(ECTO_SH) * 0.6).astype(np.uint8)
+    # legibility pass: no halo; crisp pixels read better at 1x than a soft phosphor smear
     return Image.fromarray(a)
 
 
@@ -147,9 +147,9 @@ def digit_cell(segs, ghost=True):
         if k in segs:
             lit |= m
     if ghost:
-        sc.emit += allm[..., None] * (hexc('#5fd8a8') * 0.05)[None, None, :]
+        sc.emit += allm[..., None] * (hexc('#5fd8a8') * 0.015)[None, None, :]
     if lit.any():
-        sc.glow(lit, hexc('#c9ffe6') * 1.6, 1.0, 0.6)
+        sc.glow(lit, hexc('#d8fff0') * 2.1, 1.0, 0.3)
     return img(sc.render())
 
 
@@ -157,7 +157,7 @@ def minus_cell():
     sc = Scene(9, 13, seed=5)
     sc.rect(0, 0, 9, 13, mat=GLASS, height=0, mode='set', profile='flat', base=0.6)
     m = sc._mask(lambda d, s: d.polygon([(s(x), s(y)) for x, y in SEG['g']], fill=255), 2)
-    sc.glow(m, hexc('#c9ffe6') * 1.6, 1.0, 0.6)
+    sc.glow(m, hexc('#d8fff0') * 2.1, 1.0, 0.3)
     return img(sc.render())
 
 
@@ -318,8 +318,8 @@ def build():
 
     # ---- pledit.txt (playlist text colours; mb* are the mini-browser's)
     with open(os.path.join(SKIN, 'pledit.txt'), 'w', newline='\r\n') as f:
-        f.write('[Text]\nNormal=#8FD9B6\nCurrent=#FF5A48\nNormalBG=#07090A\nSelectedBG=#2A1012\n'
-                'Font=Lucida Console\nmbBG=#07090A\nmbFG=#8FD9B6\n')
+        f.write('[Text]\nNormal=#C4F2DC\nCurrent=#FF6A55\nNormalBG=#07090A\nSelectedBG=#3A1418\n'
+                'Font=Segoe UI\nmbBG=#07090A\nmbFG=#C4F2DC\n')
 
     # ---- equalizer, playlist, generic windows, video
     E = bw.build_eq(say, FAST)
