@@ -8,6 +8,7 @@
   </skininfo>
 
   <include file="wm/xml/system-colors.xml"/>
+  <include file="wm/xml/player-elements.xml"/>
   <include file="wm/standardframe/standardframe.xml"/>
   <include file="wm/titlebar/titlebar.xml"/>
   <include file="player.xml"/>

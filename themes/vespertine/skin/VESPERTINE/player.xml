@@ -40,6 +40,16 @@
   <bitmap id="vesp.rep.normal" file="img/rep.normal.png"/>
   <bitmap id="vesp.rep.on" file="img/rep.on.png"/>
   <bitmap id="vesp.rep.ondown" file="img/rep.ondown.png"/>
+  <bitmap id="vesp.restore.down" file="img/restore.down.png"/>
+  <bitmap id="vesp.restore.hover" file="img/restore.hover.png"/>
+  <bitmap id="vesp.restore.normal" file="img/restore.normal.png"/>
+  <bitmap id="vesp.sclose.down" file="img/sclose.down.png"/>
+  <bitmap id="vesp.sclose.hover" file="img/sclose.hover.png"/>
+  <bitmap id="vesp.sclose.normal" file="img/sclose.normal.png"/>
+  <bitmap id="vesp.shade.down" file="img/shade.down.png"/>
+  <bitmap id="vesp.shade.hover" file="img/shade.hover.png"/>
+  <bitmap id="vesp.shade.normal" file="img/shade.normal.png"/>
+  <bitmap id="vesp.shade" file="img/shade.png"/>
   <bitmap id="vesp.shuf.down" file="img/shuf.down.png"/>
   <bitmap id="vesp.shuf.hover" file="img/shuf.hover.png"/>
   <bitmap id="vesp.shuf.normal" file="img/shuf.normal.png"/>
@@ -54,6 +64,13 @@
   <bitmap id="vesp.thumb.seek" file="img/thumb.seek.png"/>
   <bitmap id="vesp.thumb.vol.hi" file="img/thumb.vol.hi.png"/>
   <bitmap id="vesp.thumb.vol" file="img/thumb.vol.png"/>
+  <cursor id="cur.normal" bitmap="cursors/normal.png" hotspot_x="2" hotspot_y="2"/>
+  <cursor id="cur.press" bitmap="cursors/press.png" hotspot_x="2" hotspot_y="2"/>
+  <cursor id="cur.move" bitmap="cursors/move.png" hotspot_x="16" hotspot_y="16"/>
+  <cursor id="cur.seek" bitmap="cursors/seek.png" hotspot_x="16" hotspot_y="16"/>
+  <cursor id="cur.vslide" bitmap="cursors/vslide.png" hotspot_x="16" hotspot_y="16"/>
+  <cursor id="cur.close" bitmap="cursors/close.png" hotspot_x="16" hotspot_y="16"/>
+  <cursor id="cur.text" bitmap="cursors/text.png" hotspot_x="16" hotspot_y="16"/>
   <color id="vesp.gold" value="236,200,128"/>
   <color id="vesp.dim" value="200,150,90"/>
   <bitmap id="vesp.shuf.st0" file="img/shuf.normal.png"/>
@@ -70,35 +87,48 @@
 
 <container id="main" name="Player Window" default_x="40" default_y="40" default_visible="1">
   <layout id="normal" w="591" h="296" minimum_w="591" minimum_h="296" maximum_w="591" maximum_h="296">
-    <layer id="body" x="0" y="0" image="vesp.body" move="1" regionop="1" sysregion="1"/>
-    <vis id="vis" x="262" y="90" w="73" h="48" mode="2" colorband1="255,70,50" colorband2="250,95,60" colorband3="245,120,70" colorband4="240,145,80" colorband5="235,165,90" colorband6="230,180,100" colorband7="225,192,110" colorband8="220,200,118" colorband9="212,196,122" colorband10="200,186,120" colorband11="185,172,116" colorband12="168,156,108" colorband13="150,138,98" colorband14="130,118,88" colorband15="110,98,78" colorband16="90,78,68" colorosc1="255,236,190" colorosc2="250,200,130" colorosc3="236,150,90" colorosc4="210,90,60" colorosc5="170,40,40" colorbandpeak="255,60,40" tooltip="Visualization (click to change)"/>
-    <text id="title" display="songname" ticker="1" x="239" y="176" w="115" h="13" font="Georgia" fontsize="13" color="vesp.dim" align="center" valign="center" ghost="1"/>
-    <text id="time" display="time" x="239" y="188" w="115" h="16" font="Georgia" fontsize="20" bold="1" color="vesp.gold" align="center" valign="center" timeroffstyle="2" tooltip="Click for remaining time"/>
-    <slider id="seek" action="SEEK" x="235" y="216" w="122" h="12" thumb="vesp.thumb.seek" downThumb="vesp.thumb.seek.hi" hoverThumb="vesp.thumb.seek.hi" tooltip="Seek"/>
-    <slider id="eq1" action="EQ_BAND" param="1" x="79" y="136" w="8" h="56" orientation="vertical" thumb="vesp.thumb.eq" downThumb="vesp.thumb.eq.hi" hoverThumb="vesp.thumb.eq.hi" tooltip="EQ band 1"/>
-    <slider id="eq2" action="EQ_BAND" param="2" x="90" y="136" w="8" h="56" orientation="vertical" thumb="vesp.thumb.eq" downThumb="vesp.thumb.eq.hi" hoverThumb="vesp.thumb.eq.hi" tooltip="EQ band 2"/>
-    <slider id="eq3" action="EQ_BAND" param="3" x="101" y="136" w="8" h="56" orientation="vertical" thumb="vesp.thumb.eq" downThumb="vesp.thumb.eq.hi" hoverThumb="vesp.thumb.eq.hi" tooltip="EQ band 3"/>
-    <slider id="eq4" action="EQ_BAND" param="4" x="112" y="136" w="8" h="56" orientation="vertical" thumb="vesp.thumb.eq" downThumb="vesp.thumb.eq.hi" hoverThumb="vesp.thumb.eq.hi" tooltip="EQ band 4"/>
-    <slider id="eq5" action="EQ_BAND" param="5" x="123" y="136" w="8" h="56" orientation="vertical" thumb="vesp.thumb.eq" downThumb="vesp.thumb.eq.hi" hoverThumb="vesp.thumb.eq.hi" tooltip="EQ band 5"/>
-    <slider id="eq6" action="EQ_BAND" param="6" x="134" y="136" w="8" h="56" orientation="vertical" thumb="vesp.thumb.eq" downThumb="vesp.thumb.eq.hi" hoverThumb="vesp.thumb.eq.hi" tooltip="EQ band 6"/>
-    <slider id="eq7" action="EQ_BAND" param="7" x="145" y="136" w="8" h="56" orientation="vertical" thumb="vesp.thumb.eq" downThumb="vesp.thumb.eq.hi" hoverThumb="vesp.thumb.eq.hi" tooltip="EQ band 7"/>
-    <slider id="eq8" action="EQ_BAND" param="8" x="156" y="136" w="8" h="56" orientation="vertical" thumb="vesp.thumb.eq" downThumb="vesp.thumb.eq.hi" hoverThumb="vesp.thumb.eq.hi" tooltip="EQ band 8"/>
-    <slider id="eq9" action="EQ_BAND" param="9" x="167" y="136" w="8" h="56" orientation="vertical" thumb="vesp.thumb.eq" downThumb="vesp.thumb.eq.hi" hoverThumb="vesp.thumb.eq.hi" tooltip="EQ band 9"/>
-    <slider id="eq10" action="EQ_BAND" param="10" x="178" y="136" w="8" h="56" orientation="vertical" thumb="vesp.thumb.eq" downThumb="vesp.thumb.eq.hi" hoverThumb="vesp.thumb.eq.hi" tooltip="EQ band 10"/>
-    <slider id="vol" action="VOLUME" x="415" y="133" w="16" h="58" orientation="vertical" thumb="vesp.thumb.vol" downThumb="vesp.thumb.vol.hi" hoverThumb="vesp.thumb.vol.hi" tooltip="Volume"/>
-    <button id="prev" action="PREV" x="232" y="232" image="vesp.prev.normal" hoverImage="vesp.prev.hover" downImage="vesp.prev.down" tooltip="Previous"/>
-    <button id="play" action="PLAY" x="258" y="232" image="vesp.play.normal" hoverImage="vesp.play.hover" downImage="vesp.play.down" tooltip="Play"/>
-    <button id="pause" action="PAUSE" x="285" y="232" image="vesp.pause.normal" hoverImage="vesp.pause.hover" downImage="vesp.pause.down" tooltip="Pause"/>
-    <button id="stop" action="STOP" x="311" y="232" image="vesp.stop.normal" hoverImage="vesp.stop.hover" downImage="vesp.stop.down" tooltip="Stop"/>
-    <button id="next" action="NEXT" x="338" y="232" image="vesp.next.normal" hoverImage="vesp.next.hover" downImage="vesp.next.down" tooltip="Next"/>
-    <button id="pl" action="TOGGLE" param="guid:pl" x="443" y="137" image="vesp.pl.normal" hoverImage="vesp.pl.hover" downImage="vesp.pl.down" tooltip="Playlist"/>
-    <button id="ml" action="TOGGLE" param="guid:ml" x="480" y="137" image="vesp.ml.normal" hoverImage="vesp.ml.hover" downImage="vesp.ml.down" tooltip="Media library"/>
-    <NStatesButton id="shuf" x="443" y="156" image="vesp.shuf.st" downImage="vesp.shuf.std" nstates="2" cfgvals="0;1" cfgattrib="{45F3F7C1-A6F3-4EE6-A15E-125E92FC3F8D};Shuffle" tooltip="Shuffle"/>
-    <NStatesButton id="rep" x="480" y="156" image="vesp.rep.st" downImage="vesp.rep.std" nstates="3" cfgvals="0;1;-1" cfgattrib="{45F3F7C1-A6F3-4EE6-A15E-125E92FC3F8D};Repeat" tooltip="Repeat"/>
-    <button id="eject" action="EJECT" x="443" y="176" image="vesp.eject.normal" hoverImage="vesp.eject.hover" downImage="vesp.eject.down" tooltip="Open file"/>
-    <togglebutton id="eq" action="EQ_TOGGLE" x="480" y="176" image="vesp.eq.normal" hoverImage="vesp.eq.hover" downImage="vesp.eq.down" activeImage="vesp.eq.on" tooltip="Equalizer on/off"/>
-    <button id="menu" action="SYSMENU" x="290" y="24" image="vesp.menu.normal" hoverImage="vesp.menu.hover" downImage="vesp.menu.down" tooltip="Main menu"/>
-    <button id="min" action="MINIMIZE" x="123" y="119" image="vesp.min.normal" hoverImage="vesp.min.hover" downImage="vesp.min.down" tooltip="Minimize"/>
-    <button id="close" action="CLOSE" x="458" y="119" image="vesp.close.normal" hoverImage="vesp.close.hover" downImage="vesp.close.down" tooltip="Close"/>
+    <layer id="body" x="0" y="0" image="vesp.body" move="1" regionop="1" sysregion="1" dblclickaction="SWITCH;shade" cursor="cur.move"/>
+    <vis id="vis" x="262" y="90" w="73" h="48" mode="2" colorband1="255,70,50" colorband2="250,95,60" colorband3="245,120,70" colorband4="240,145,80" colorband5="235,165,90" colorband6="230,180,100" colorband7="225,192,110" colorband8="220,200,118" colorband9="212,196,122" colorband10="200,186,120" colorband11="185,172,116" colorband12="168,156,108" colorband13="150,138,98" colorband14="130,118,88" colorband15="110,98,78" colorband16="90,78,68" colorosc1="255,236,190" colorosc2="250,200,130" colorosc3="236,150,90" colorosc4="210,90,60" colorosc5="170,40,40" colorbandpeak="255,60,40" tooltip="Visualization (click to change)" cursor="cur.press"/>
+    <text id="title" display="songname" ticker="1" x="239" y="176" w="115" h="13" font="Georgia" fontsize="13" color="vesp.dim" align="center" valign="center" ghost="1" cursor="cur.normal"/>
+    <text id="time" display="time" x="239" y="188" w="115" h="16" font="Georgia" fontsize="20" bold="1" color="vesp.gold" align="center" valign="center" timeroffstyle="2" tooltip="Click for remaining time" cursor="cur.normal"/>
+    <slider id="seek" action="SEEK" x="235" y="216" w="122" h="12" thumb="vesp.thumb.seek" downThumb="vesp.thumb.seek.hi" hoverThumb="vesp.thumb.seek.hi" tooltip="Seek" cursor="cur.seek"/>
+    <slider id="eq1" action="EQ_BAND" param="1" x="79" y="136" w="8" h="56" orientation="vertical" thumb="vesp.thumb.eq" downThumb="vesp.thumb.eq.hi" hoverThumb="vesp.thumb.eq.hi" tooltip="EQ band 1" cursor="cur.vslide"/>
+    <slider id="eq2" action="EQ_BAND" param="2" x="90" y="136" w="8" h="56" orientation="vertical" thumb="vesp.thumb.eq" downThumb="vesp.thumb.eq.hi" hoverThumb="vesp.thumb.eq.hi" tooltip="EQ band 2" cursor="cur.vslide"/>
+    <slider id="eq3" action="EQ_BAND" param="3" x="101" y="136" w="8" h="56" orientation="vertical" thumb="vesp.thumb.eq" downThumb="vesp.thumb.eq.hi" hoverThumb="vesp.thumb.eq.hi" tooltip="EQ band 3" cursor="cur.vslide"/>
+    <slider id="eq4" action="EQ_BAND" param="4" x="112" y="136" w="8" h="56" orientation="vertical" thumb="vesp.thumb.eq" downThumb="vesp.thumb.eq.hi" hoverThumb="vesp.thumb.eq.hi" tooltip="EQ band 4" cursor="cur.vslide"/>
+    <slider id="eq5" action="EQ_BAND" param="5" x="123" y="136" w="8" h="56" orientation="vertical" thumb="vesp.thumb.eq" downThumb="vesp.thumb.eq.hi" hoverThumb="vesp.thumb.eq.hi" tooltip="EQ band 5" cursor="cur.vslide"/>
+    <slider id="eq6" action="EQ_BAND" param="6" x="134" y="136" w="8" h="56" orientation="vertical" thumb="vesp.thumb.eq" downThumb="vesp.thumb.eq.hi" hoverThumb="vesp.thumb.eq.hi" tooltip="EQ band 6" cursor="cur.vslide"/>
+    <slider id="eq7" action="EQ_BAND" param="7" x="145" y="136" w="8" h="56" orientation="vertical" thumb="vesp.thumb.eq" downThumb="vesp.thumb.eq.hi" hoverThumb="vesp.thumb.eq.hi" tooltip="EQ band 7" cursor="cur.vslide"/>
+    <slider id="eq8" action="EQ_BAND" param="8" x="156" y="136" w="8" h="56" orientation="vertical" thumb="vesp.thumb.eq" downThumb="vesp.thumb.eq.hi" hoverThumb="vesp.thumb.eq.hi" tooltip="EQ band 8" cursor="cur.vslide"/>
+    <slider id="eq9" action="EQ_BAND" param="9" x="167" y="136" w="8" h="56" orientation="vertical" thumb="vesp.thumb.eq" downThumb="vesp.thumb.eq.hi" hoverThumb="vesp.thumb.eq.hi" tooltip="EQ band 9" cursor="cur.vslide"/>
+    <slider id="eq10" action="EQ_BAND" param="10" x="178" y="136" w="8" h="56" orientation="vertical" thumb="vesp.thumb.eq" downThumb="vesp.thumb.eq.hi" hoverThumb="vesp.thumb.eq.hi" tooltip="EQ band 10" cursor="cur.vslide"/>
+    <slider id="vol" action="VOLUME" x="415" y="133" w="16" h="58" orientation="vertical" thumb="vesp.thumb.vol" downThumb="vesp.thumb.vol.hi" hoverThumb="vesp.thumb.vol.hi" tooltip="Volume" cursor="cur.vslide"/>
+    <button id="prev" action="PREV" x="232" y="232" image="vesp.prev.normal" hoverImage="vesp.prev.hover" downImage="vesp.prev.down" tooltip="Previous" cursor="cur.press"/>
+    <button id="play" action="PLAY" x="258" y="232" image="vesp.play.normal" hoverImage="vesp.play.hover" downImage="vesp.play.down" tooltip="Play" cursor="cur.press"/>
+    <button id="pause" action="PAUSE" x="285" y="232" image="vesp.pause.normal" hoverImage="vesp.pause.hover" downImage="vesp.pause.down" tooltip="Pause" cursor="cur.press"/>
+    <button id="stop" action="STOP" x="311" y="232" image="vesp.stop.normal" hoverImage="vesp.stop.hover" downImage="vesp.stop.down" tooltip="Stop" cursor="cur.press"/>
+    <button id="next" action="NEXT" x="338" y="232" image="vesp.next.normal" hoverImage="vesp.next.hover" downImage="vesp.next.down" tooltip="Next" cursor="cur.press"/>
+    <button id="pl" action="TOGGLE" param="guid:pl" x="443" y="137" image="vesp.pl.normal" hoverImage="vesp.pl.hover" downImage="vesp.pl.down" tooltip="Playlist" cursor="cur.press"/>
+    <button id="ml" action="TOGGLE" param="guid:ml" x="480" y="137" image="vesp.ml.normal" hoverImage="vesp.ml.hover" downImage="vesp.ml.down" tooltip="Media library" cursor="cur.press"/>
+    <NStatesButton id="shuf" x="443" y="156" image="vesp.shuf.st" downImage="vesp.shuf.std" nstates="2" cfgvals="0;1" cfgattrib="{45F3F7C1-A6F3-4EE6-A15E-125E92FC3F8D};Shuffle" tooltip="Shuffle" cursor="cur.press"/>
+    <NStatesButton id="rep" x="480" y="156" image="vesp.rep.st" downImage="vesp.rep.std" nstates="3" cfgvals="0;1;-1" cfgattrib="{45F3F7C1-A6F3-4EE6-A15E-125E92FC3F8D};Repeat" tooltip="Repeat" cursor="cur.press"/>
+    <button id="eject" action="EJECT" x="443" y="176" image="vesp.eject.normal" hoverImage="vesp.eject.hover" downImage="vesp.eject.down" tooltip="Open file" cursor="cur.press"/>
+    <togglebutton id="eq" action="EQ_TOGGLE" x="480" y="176" image="vesp.eq.normal" hoverImage="vesp.eq.hover" downImage="vesp.eq.down" activeImage="vesp.eq.on" tooltip="Equalizer on/off" cursor="cur.press"/>
+    <button id="menu" action="SYSMENU" x="290" y="24" image="vesp.menu.normal" hoverImage="vesp.menu.hover" downImage="vesp.menu.down" tooltip="Main menu" cursor="cur.press"/>
+    <button id="min" action="MINIMIZE" x="123" y="119" image="vesp.min.normal" hoverImage="vesp.min.hover" downImage="vesp.min.down" tooltip="Minimize" cursor="cur.press"/>
+    <button id="close" action="CLOSE" x="458" y="119" image="vesp.close.normal" hoverImage="vesp.close.hover" downImage="vesp.close.down" tooltip="Close" cursor="cur.close"/>
+    <button id="shade" action="SWITCH" param="shade" x="123" y="197" image="vesp.shade.normal" hoverImage="vesp.shade.hover" downImage="vesp.shade.down" tooltip="Shade mode (double-click the body too)" cursor="cur.press"/>
+  </layout>
+  <layout id="shade" w="194" h="48" minimum_w="194" minimum_h="48" maximum_w="194" maximum_h="48">
+    <layer id="shadebody" x="0" y="0" image="vesp.shade" move="1" regionop="1" sysregion="1" dblclickaction="SWITCH;normal" cursor="cur.move"/>
+    <text id="stitle" display="songname" ticker="1" x="38" y="7" w="83" h="9" font="Georgia" fontsize="11" color="vesp.dim" align="left" valign="center" cursor="cur.normal"/>
+    <text id="stime" display="time" x="121" y="7" w="32" h="9" font="Georgia" fontsize="11" bold="1" color="vesp.gold" align="right" valign="center" timeroffstyle="2" cursor="cur.normal"/>
+    <button id="sprev" action="PREV" x="32" y="20" image="vesp.prev.normal" hoverImage="vesp.prev.hover" downImage="vesp.prev.down" tooltip="Previous" cursor="cur.press"/>
+    <button id="splay" action="PLAY" x="58" y="20" image="vesp.play.normal" hoverImage="vesp.play.hover" downImage="vesp.play.down" tooltip="Play" cursor="cur.press"/>
+    <button id="spause" action="PAUSE" x="85" y="20" image="vesp.pause.normal" hoverImage="vesp.pause.hover" downImage="vesp.pause.down" tooltip="Pause" cursor="cur.press"/>
+    <button id="sstop" action="STOP" x="111" y="20" image="vesp.stop.normal" hoverImage="vesp.stop.hover" downImage="vesp.stop.down" tooltip="Stop" cursor="cur.press"/>
+    <button id="snext" action="NEXT" x="138" y="20" image="vesp.next.normal" hoverImage="vesp.next.hover" downImage="vesp.next.down" tooltip="Next" cursor="cur.press"/>
+    <button id="restore" action="SWITCH" param="normal" x="11" y="34" image="vesp.restore.normal" hoverImage="vesp.restore.hover" downImage="vesp.restore.down" tooltip="Restore" cursor="cur.press"/>
+    <button id="sclose" action="CLOSE" x="175" y="34" image="vesp.sclose.normal" hoverImage="vesp.sclose.hover" downImage="vesp.sclose.down" tooltip="Close" cursor="cur.close"/>
   </layout>
 </container>
