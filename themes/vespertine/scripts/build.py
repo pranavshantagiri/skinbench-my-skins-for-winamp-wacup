@@ -138,6 +138,7 @@ def main():
         Image.fromarray(to_rgba(sc.render(), sc.mat).astype(np.uint8), 'RGBA').save(os.path.join(IMG, f'gem.{tag}.png'))
 
     write_xml(R)
+    mirror_winamp_modern()
     package()
     preview(bg_im, R)
     print(f'total {time.time() - t0:.1f}s')
@@ -202,7 +203,7 @@ def write_xml(R):
             bm.append(f'  <bitmap id="vesp.{n}.st{k}" file="img/{n}.{"normal" if k == 0 else "on"}.png"/>')
             bm.append(f'  <bitmap id="vesp.{n}.std{k}" file="img/{n}.{"down" if k == 0 else "ondown"}.png"/>')
 
-    wm = '../Winamp Modern'
+    wm = 'wm'
     skin = f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <WasabiXML version="1.35">
   <skininfo>
@@ -235,6 +236,64 @@ def write_xml(R):
     # engine reads them relative to the skin folder or to the including file
     open(os.path.join(OUT, 'skin.xml'), 'w', encoding='utf-8').write(skin)
     open(os.path.join(OUT, 'player.xml'), 'w', encoding='utf-8').write(player)
+
+
+WM_SRC = r'C:\Program Files (x86)\WACUP\Skins\Winamp Modern'
+RAMP = [(0.0, (6, 5, 7)), (0.30, (34, 8, 12)), (0.55, (92, 24, 26)), (0.75, (150, 110, 56)), (0.9, (222, 186, 110)), (1.0, (255, 242, 210))]
+LIST_COLOURS = {
+    'wasabi.list.background': '10,8,10', 'wasabi.list.background.alternate': '18,12,14',
+    'wasabi.list.text': '214,178,100', 'wasabi.list.text.alternate': '214,178,100',
+    'wasabi.list.text.selected': '255,236,190', 'wasabi.list.text.selected.background': '110,20,24',
+    'studio.list.item.selected': '110,20,24', 'studio.list.item.focused': '110,20,24',
+    'wasabi.list.text.current': '255,90,70', 'wasabi.list.text.selected.inactive': '230,200,150',
+    'wasabi.list.text.selected.background.inactive': '60,16,20', 'wasabi.list.column.background': '24,18,20',
+    'wasabi.list.column.text': '222,186,110', 'wasabi.list.column.frame.top': '120,90,50',
+    'wasabi.list.column.frame.middle': '60,40,30', 'wasabi.list.column.frame.bottom': '0,0,0',
+    'wasabi.list.column.empty': '16,12,14', 'wasabi.window.background': '20,14,16', 'wasabi.window.text': '222,186,110',
+    'wasabi.border.sunken': '90,60,40', 'wasabi.scrollbar.foreground': '110,20,24', 'wasabi.scrollbar.background': '6,5,7',
+    'wasabi.button.text': '20,12,10', 'wasabi.button.hiliteText': '60,10,10', 'wasabi.button.dimmedText': '120,100,80',
+    'font.display': '232,196,120', 'font.display.songticker': '232,196,120', 'font.display.songtickershade': '232,196,120',
+    'titlebar.text.color': '232,196,120',
+}
+
+
+def recolour(src, dst):
+    """Gradient-map an image by luminance onto the VESPERTINE ramp, keeping its alpha."""
+    im = Image.open(src).convert('RGBA')
+    a = np.asarray(im).astype(np.float32)
+    lum = (0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]) / 255.0
+    xs = [r[0] for r in RAMP]
+    out = np.dstack([np.interp(lum, xs, [r[1][c] for r in RAMP]) for c in range(3)] + [a[..., 3]])
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    im = Image.fromarray(out.clip(0, 255).astype(np.uint8), 'RGBA')
+    (im.convert('RGB') if dst.lower().endswith('.jpg') else im).save(dst)
+
+
+def mirror_winamp_modern():
+    """Copy the standard-window XML of WACUP's bundled Winamp Modern skin into wm/,
+    pointing its images at recoloured copies (maki scripts stay shared). Generated on
+    the build machine from the local install; not committed (see .gitignore)."""
+    import re
+    dst_root = os.path.join(OUT, 'wm')
+    n_img = 0
+    for dp, _, fs in os.walk(WM_SRC):
+        rel = os.path.relpath(dp, WM_SRC)
+        for f in fs:
+            src = os.path.join(dp, f)
+            dst = os.path.join(dst_root, rel, f)
+            ext = f.lower().rsplit('.', 1)[-1]
+            if ext in ('png', 'jpg'):
+                recolour(src, dst if ext == 'png' else dst)
+                n_img += 1
+            elif ext == 'xml' and rel != '.':
+                txt = open(src, encoding='utf-8', errors='replace').read()
+                txt = re.sub(r'(file|image)="\.\./Winamp Modern/(?!scripts)', r'\1="../VESPERTINE/wm/', txt)
+                if f.lower() == 'system-colors.xml':
+                    for cid, val in LIST_COLOURS.items():
+                        txt = re.sub(r'(<color id="%s" value=")[^"]*"' % re.escape(cid), r'\g<1>%s"' % val, txt)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                open(dst, 'w', encoding='utf-8').write(txt)
+    print(f'mirrored Winamp Modern frames: {n_img} images recoloured')
 
 
 def package():

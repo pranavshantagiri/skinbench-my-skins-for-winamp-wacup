@@ -11,9 +11,15 @@ VESPERTINE is a **freeform** skin for WACUP and Winamp 5. It uses the modern (Wa
 - **Claw gems:** menu, minimize and close.
 
 ## Install
-Copy the folder `skin/VESPERTINE` into WACUP's `Skins` folder (`C:\Program Files (x86)\WACUP\Skins`, which needs admin). Then pick **VESPERTINE** from the skins menu.
+1. Run `python scripts/build.py`. It needs WACUP installed, because it reads WACUP's bundled **Winamp Modern** skin.
+2. Copy the folder `skin/VESPERTINE` into WACUP's `Skins` folder (`C:\Program Files (x86)\WACUP\Skins`, which needs admin).
+3. Pick **VESPERTINE** from the skins menu.
 
-The playlist, media library, video and other standard windows reuse WACUP's bundled **Winamp Modern** skin (`../Winamp Modern/...`), the same way the bundled Bento skins share files. Install the *folder*, next to Winamp Modern. `dist/VESPERTINE.wal` is the same skin zipped.
+**The other windows:**
+- The playlist, media library, video and other standard windows use Winamp Modern's layouts.
+- The build copies those layouts into `skin/VESPERTINE/wm/` and gradient-maps their images onto the VESPERTINE palette (black, crimson, gold), with gold-on-black list colours.
+- The maki scripts stay shared with the installed Winamp Modern.
+- `wm/` and `dist/` are derived from Winamp's art, so they're generated on your machine and not committed.
 
 ## Build
 ```

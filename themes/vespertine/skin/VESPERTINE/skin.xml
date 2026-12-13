@@ -7,17 +7,17 @@
     <author>cubert3</author>
   </skininfo>
 
-  <include file="../Winamp Modern/xml/color-presets.xml"/>
-  <include file="../Winamp Modern/xml/system-colors.xml"/>
-  <include file="../Winamp Modern/standardframe/standardframe.xml"/>
-  <include file="../Winamp Modern/titlebar/titlebar.xml"/>
+  <include file="wm/xml/color-presets.xml"/>
+  <include file="wm/xml/system-colors.xml"/>
+  <include file="wm/standardframe/standardframe.xml"/>
+  <include file="wm/titlebar/titlebar.xml"/>
   <include file="player.xml"/>
-  <include file="../Winamp Modern/xml/pledit.xml"/>
-  <include file="../Winamp Modern/xml/ml.xml"/>
-  <include file="../Winamp Modern/xml/vis.xml"/>
-  <include file="../Winamp Modern/xml/video.xml"/>
-  <include file="../Winamp Modern/xml/albumart.xml"/>
-  <include file="../Winamp Modern/xml/notifier.xml"/>
-  <include file="../Winamp Modern/about/about.xml"/>
-  <include file="../Winamp Modern/xml/tooltips.xml"/>
+  <include file="wm/xml/pledit.xml"/>
+  <include file="wm/xml/ml.xml"/>
+  <include file="wm/xml/vis.xml"/>
+  <include file="wm/xml/video.xml"/>
+  <include file="wm/xml/albumart.xml"/>
+  <include file="wm/xml/notifier.xml"/>
+  <include file="wm/about/about.xml"/>
+  <include file="wm/xml/tooltips.xml"/>
 </WasabiXML>
