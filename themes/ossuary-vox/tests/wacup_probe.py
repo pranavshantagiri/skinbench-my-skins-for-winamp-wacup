@@ -1,10 +1,10 @@
-"""Probe a running WACUP: read the window region Windows actually applied to the
-main window and capture each skinned window with PrintWindow.
+"""Probe a running WACUP: read the window region Windows actually applied to each
+skinned window and capture each skinned window with PrintWindow.
 
     python tests/wacup_probe.py <out_dir>
 
-Prints the region as a pixel count and writes:
-    wacup_main.png, wacup_region.png (white = inside region), wacup_<class>.png
+Prints each window's region as a pixel count and writes:
+    wacup_main.png, wacup_<class>.png, wacup_region_<class>.png/.npy (white = inside)
 """
 import ctypes, ctypes.wintypes as wt, sys, os
 import numpy as np
@@ -80,12 +80,13 @@ for cls, h, (x, y, w, hgt) in wins:
         continue
     img = capture(h, w, hgt)
     img.save(os.path.join(out, f'wacup_{cls.replace(" ", "_").replace(".", "")}.png'))
+    tag = cls.replace(' ', '_').replace('.', '')
     if cls == 'Winamp v1.x':
         img.save(os.path.join(out, 'wacup_main.png'))
-        m, kind = region_mask(h, w, hgt)
-        if m is None:
-            print('  main window: NO region applied (GetWindowRgn kind', kind, ')')
-        else:
-            print(f'  main window region: {int(m.sum())} px inside, {int((~m).sum())} px transparent (kind {kind})')
-            Image.fromarray((m * 255).astype(np.uint8)).save(os.path.join(out, 'wacup_region.png'))
-            np.save(os.path.join(out, 'wacup_region.npy'), m)
+    m, kind = region_mask(h, w, hgt)
+    if m is None:
+        print(f'  {cls}: no region applied (GetWindowRgn kind {kind})')
+    else:
+        print(f'  {cls} region: {int(m.sum())} px inside, {int((~m).sum())} px transparent (kind {kind})')
+        Image.fromarray((m * 255).astype(np.uint8)).save(os.path.join(out, f'wacup_region_{tag}.png'))
+        np.save(os.path.join(out, f'wacup_region_{tag}.npy'), m)

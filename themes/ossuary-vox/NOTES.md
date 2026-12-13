@@ -43,15 +43,19 @@ These notes keep the decisions, discoveries, progress and open work in one place
 - [x] Relief renderer, materials calibrated (`previews/material_test_*`)
 - [x] Main window: all sprites, states, digits, text, viscolor, pledit.txt colours, region
 - [x] Packaged `.wsz`; tested in WACUP for the region, idle state and playback state
-- [ ] Main window art pass 2:
-  - richer ornament on the large silver cases (engraved scrollwork)
-  - stronger ribs
-  - clutterbar letters
-  - the shade-bar caps need glyphs; the pressed unshade is only a darkened cap
-- [ ] [WindowShade] region (the shaded main bar is a plain rectangle now)
-- [ ] Equalizer (`eqmain.bmp`, `eq_ex.bmp`, [Equalizer] and [EqualizerWS] regions). Concept: the "choir of frequencies", a row of ten finger bones on calibrated reliquary rails.
-- [ ] Playlist (`pledit.bmp`). Concept: the Order's catalogue of recordings, an archive case with an ossuary-shelf frame.
-- [ ] `gen.bmp`, `genex.bmp`, `video.bmp`, so plugin windows such as Big Clock and Waveform Seeker don't keep base art
-- [ ] Cursors (`*.cur`): a bone stylus pointer, plus a sinew/hook for resize
-- [ ] Shade mode verified in WACUP
-- [ ] Pressed states verified in WACUP. Sprites are verified in the skinbench previewer; the real GUI needs clicking.
+- [x] Main window art pass 2: clutterbar letters; shade-bar caps carry glyphs; pressed unshade is rendered
+- [x] [WindowShade] region
+- [x] Equalizer: `eqmain.bmp` and `eq_ex.bmp`, plus the [Equalizer] and [EqualizerWS] regions
+- [x] Playlist: `pledit.bmp`, tiled from one periodic virtual window
+- [x] `gen.bmp` (variable-width title letters, separator colour (255,0,255)), `genex.bmp` (controls plus list colours in row 0), `video.bmp`
+- [x] Cursors
+- [x] Verified in WACUP (`tests/wacup_probe.py`):
+  - **EQ region:** applied, 3,268 transparent px against our 3,306 (the gap is GDI diagonals).
+  - **Shade-mode regions:** EQ shade 1,474 transparent px, exactly ours; main shade 1,238 against our 1,247.
+  - **Rendering:** playlist, media library (gen + genex) and all three shade bars render correctly.
+  - **Shade-bar fix:** the unshade glyph and the playlist shade strip were fixed after this pass. The fixed sheets are checked only in the bitmaps.
+- **WACUP resumes playback on launch.** Pause it right after a test launch.
+- [ ] Possible: richer scrollwork on the large silver cases
+
+## Layout sources
+The sprite rectangles for `gen.bmp`, `genex.bmp` and `video.bmp` were measured from the base skin and a reference skin in `samples/` (layout only; no art is used). `scripts/frames.py` and `scripts/build_windows.py` carry the measured offsets.

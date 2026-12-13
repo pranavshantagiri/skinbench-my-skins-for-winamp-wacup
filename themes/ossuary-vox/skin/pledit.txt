@@ -4,3 +4,5 @@ Current=#FF5A48
 NormalBG=#07090A
 SelectedBG=#2A1012
 Font=Lucida Console
+mbBG=#07090A
+mbFG=#8FD9B6

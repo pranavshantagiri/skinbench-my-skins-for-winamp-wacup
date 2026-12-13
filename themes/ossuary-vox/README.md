@@ -6,27 +6,38 @@ This classic skin for WACUP and Winamp 2.x is built as an object from an invente
 
 ![main window](previews/main_composite_3x.png)
 
-## What's in this milestone
+## What's in it
 
-The **main player is complete.** It covers:
-- normal and pressed states for every button
-- active and inactive title bars
-- toggles, sliders and indicators
-- relic-numeral digits
-- lettering
-- the window-shade bar
-- the visualizer palette
-- the window shape in region.txt
+![all windows](previews/windows_2x.png)
 
-The equalizer, playlist, generic windows and cursors are the next milestones, listed in [NOTES.md](NOTES.md). Until they exist, WACUP draws those windows from its built-in base skin.
+- **Main player:**
+  - every button in its normal and pressed state, plus active and inactive title bars
+  - toggles, sliders, indicators, relic-numeral digits and lettering
+  - the window-shade bar
+  - the visualizer palette
+  - an irregular window shape
+- **Equalizer, the *Chorus Ossium*:**
+  - ten finger bones standing in reliquary rails, plus the preamp
+  - each band's level is an ectoplasm column that turns red at strong boosts
+  - the knuckle is the slider thumb
+  - the fingertips hang free below the window, engraved with their frequencies
+  - ON/AUTO/PRESETS keys, the response graph, and a shade bar with volume and balance
+  - its own window shapes
+- **Playlist, the *Catalogus*:**
+  - a tiled frame that resizes seamlessly
+  - glass panels where the player prints times, a bone scroll thumb
+  - the pop-up menus and the shaded strip
+- **Generic plugin windows** (Big Clock, Waveform Seeker and WACUP's own panels): frame, title lettering, buttons, scrollbars and list colours (`gen.bmp`, `genex.bmp`).
+- **Video window**, the *Speculum*.
+- **Cursors:** 27 of them, including a bone stylus and lamp pointers.
 
 ## Build
 
 You need Python 3.10+ with `numpy`, `scipy` and `Pillow`. Install them with `pip install -r requirements.txt`. No GPU or Blender is required.
 
 ```
-python scripts/build.py          # full build, about 3 minutes on a laptop
-python scripts/build.py --fast   # skips the 56 slider frames, for quick art iterations
+python scripts/build.py          # full build, about 6 minutes on a laptop
+python scripts/build.py --fast   # skips most slider frames, for quick art iterations
 ```
 
 The build writes:
@@ -52,7 +63,10 @@ There's no hand painting and no recoloured Winamp art. Everything comes from scr
   - Bone is waxy, stained and pitted.
   - Lighting includes cast shadows, ambient occlusion and bloom from the lamps.
   - The result is area-averaged down to native size in linear light.
-- `scripts/main_window.py` is the anatomy. Every functional rectangle comes from the classic layout, and the object is composed around them.
+- `scripts/eq_window.py` is the equalizer anatomy.
+- `scripts/frames.py` holds the tiled frames: playlist, generic windows, video and the genex controls. Each window is rendered as one virtual window whose repeating parts are exactly periodic, in both geometry and noise, so tiles join without seams.
+- `scripts/build_windows.py` cuts the equalizer, playlist, generic and video sprite sheets.
+- `scripts/main_window.py` is the main window's anatomy. Every functional rectangle comes from the classic layout, and the object is composed around them.
 - `scripts/build.py` renders every state of the whole window (resting, pressed, toggled on, inactive, thumbs, 28 slider levels) and cuts each sprite from those renders, so sprites always match the background beneath them.
 - `scripts/regions.py` traces the rendered silhouette into region.txt polygons:
   - Tracing uses the pixel-corner lattice, so it is exact before simplification.

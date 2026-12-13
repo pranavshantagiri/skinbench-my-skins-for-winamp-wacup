@@ -254,6 +254,8 @@ class Scene:
         c.height, c.mat, c.emit, c.tint = self.height.copy(), self.mat.copy(), self.emit.copy(), self.tint.copy()
         if hasattr(self, '_nz'):
             c._nz = self._nz
+        if hasattr(self, 'period'):
+            c.period = self.period
         return c
 
     def render_crop(self, x0, y0, x1, y1, margin=10, **kw):
@@ -272,14 +274,33 @@ class Scene:
         c._noise_full = (self._noises(), sl)
         c._origin = (my0 * s, mx0 * s)
         c._full_w, c._full_h = self.W, self.H
+        if hasattr(self, 'period'):
+            c.period = self.period
         lin = c.render(**kw)
         return lin[(y0 - my0) * s:(y1 - my0) * s, (x0 - mx0) * s:(x1 - mx0) * s]
 
     def _noises(self):
         if not hasattr(self, '_nz'):
-            self._nz = (fbm(self.height.shape, self.seed, octaves=6, base=48),
-                        fbm(self.height.shape, self.seed + 7, octaves=4, base=6))
+            per = getattr(self, 'period', None)
+            if per:
+                # tileable scene: noise is generated for one period and repeated, so a
+                # crop of exactly one period joins seamlessly with its neighbours
+                px, py = per
+                ph = py * self.s if py else self.H
+                pw = px * self.s if px else self.W
+                reps = (-(-self.H // ph), -(-self.W // pw))
+                self._nz = tuple(np.tile(fbm((ph, pw), sd, octaves=o, base=b), reps)[:self.H, :self.W]
+                                 for sd, o, b in ((self.seed, 6, 48), (self.seed + 7, 4, 6)))
+            else:
+                self._nz = (fbm(self.height.shape, self.seed, octaves=6, base=48),
+                            fbm(self.height.shape, self.seed + 7, octaves=4, base=6))
         return self._nz
+
+    def tileable(self, px=None, py=None):
+        """Mark the scene as periodic along x and/or y (native px). The viewer is held
+        fixed along a periodic axis so metal sheen does not drift between tiles."""
+        self.period = (px, py)
+        return self
 
     def render(self,light=(-0.6, -0.72, 0.5), light_gain=1.0, env_gain=1.0, dim=1.0):
         s = self.s
@@ -324,7 +345,10 @@ class Scene:
         fh = getattr(self, '_full_h', self.H)
         yy, xx = np.mgrid[0:self.H, 0:self.W].astype(np.float32)
         f = fw * 1.4
-        V = np.dstack([-(xx + ox - fw / 2) / f, -(yy + oy - fh / 2) / f, np.ones_like(xx)])
+        per = getattr(self, 'period', None) or (None, None)
+        vx = np.zeros_like(xx) - 0.08 if per[0] else -(xx + ox - fw / 2) / f
+        vy = np.zeros_like(yy) - 0.05 if per[1] else -(yy + oy - fh / 2) / f
+        V = np.dstack([vx, vy, np.ones_like(xx)])
         V /= np.linalg.norm(V, axis=2, keepdims=True)
         ndv = np.sum(n * V, axis=2, keepdims=True)
         R = 2 * ndv * n - V

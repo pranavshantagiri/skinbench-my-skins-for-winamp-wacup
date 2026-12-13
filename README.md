@@ -71,7 +71,7 @@ Rules:
 
 | Theme | Status | |
 |---|---|---|
-| [OSSUARY VOX IX](themes/ossuary-vox/) | Main player done; EQ, playlist, cursors next | A reliquary receiver from a bone chapel, built to hear voices in the static |
+| [OSSUARY VOX IX](themes/ossuary-vox/) | All windows: main, EQ, playlist, plugin, video, cursors | A reliquary receiver from a bone chapel, built to hear voices in the static |
 
 ## Repo layout
 

@@ -1,7 +1,7 @@
 """Build OSSUARY VOX IX: render every state, cut sprites, write the skin, package the .wsz.
 
     python scripts/build.py            full build -> skin/ and dist/OSSUARY_VOX_IX.wsz
-    python scripts/build.py --fast     skip the 56 slider frames (re-uses frame 0) for quick looks
+    python scripts/build.py --fast     skip most slider frames (re-uses frame 0) for quick looks
 """
 import os, sys, json, time, zipfile
 import numpy as np
@@ -11,6 +11,7 @@ from relief import Scene, downsample, GLASS, hexc, lin_to_srgb, tonemap, SCALE
 import main_window as mw
 import font
 import regions
+import build_windows as bw
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SKIN = os.path.join(ROOT, 'skin')
@@ -194,7 +195,6 @@ def build():
     for im in (main,):
         engrave(im, 132, 43, 'KBPS')
         engrave(im, 171, 43, 'KHZ')
-    save_bmp(main, 'main.bmp')
 
     # ---- titlebar.bmp
     tb = Image.new('RGB', (344, 87), (0, 0, 0))
@@ -209,12 +209,17 @@ def build():
         tb.paste(crop(R['norm'], x, y, 9, 9), (sx, sy))
         psx, psy = {'options': (0, 9), 'min': (9, 9), 'close': (18, 9), 'shade': (9, 18)}[name]
         tb.paste(crop(R['press'], x, y, 9, 9), (psx, psy))
-    shade_bar(tb, glass)
+    shade_scene = shade_bar(tb, glass)
     clut = crop(R['norm'], 10, 22, 8, 43)
+    clutter_letters(clut, 10, 22, False)
     tb.paste(clut, (304, 0)); tb.paste(clut, (312, 0))
+    clutter_letters(main, 0, 0, False)
+    save_bmp(main, 'main.bmp')
     for k, (dx, dy) in {'o': (304, 47), 'a': (312, 55), 'i': (320, 62), 'd': (328, 69), 'v': (336, 77)}.items():
         x, y, w, h = mw.CLUTTER[k]
-        tb.paste(crop(R['press'], x, y, w, h), (dx, dy))
+        cell = crop(R['press'], x, y, w, h)
+        clutter_letters(cell, x, y, True, only=k)
+        tb.paste(cell, (dx, dy))
     save_bmp(tb, 'titlebar.bmp')
 
     # ---- cbuttons.bmp
@@ -311,14 +316,27 @@ def build():
         for c, n_ in zip(vis, names):
             f.write(f'{c[0]},{c[1]},{c[2]}, // {n_}\n')
 
-    # ---- pledit.txt (colours used by the playlist; its bitmap comes in a later milestone)
+    # ---- pledit.txt (playlist text colours; mb* are the mini-browser's)
     with open(os.path.join(SKIN, 'pledit.txt'), 'w', newline='\r\n') as f:
-        f.write('[Text]\nNormal=#8FD9B6\nCurrent=#FF5A48\nNormalBG=#07090A\nSelectedBG=#2A1012\nFont=Lucida Console\n')
+        f.write('[Text]\nNormal=#8FD9B6\nCurrent=#FF5A48\nNormalBG=#07090A\nSelectedBG=#2A1012\n'
+                'Font=Lucida Console\nmbBG=#07090A\nmbFG=#8FD9B6\n')
+
+    # ---- equalizer, playlist, generic windows, video
+    E = bw.build_eq(say, FAST)
+    save_bmp(E['eqmain'], 'eqmain.bmp')
+    save_bmp(E['eq_ex'], 'eq_ex.bmp')
+    P = bw.build_playlist(say)
+    save_bmp(P['pledit'], 'pledit.bmp')
+    G = bw.build_gen(say)
+    save_bmp(G['gen'], 'gen.bmp')
+    save_bmp(bw.build_genex(say, (7, 9, 10), (143, 217, 182)), 'genex.bmp')
+    save_bmp(bw.build_video(say), 'video.bmp')
 
     # ---- region.txt
-    region_txt, rmask = make_regions(scenes['norm'], tb)
+    region_txt, masks = make_regions(scenes['norm'], shade_scene, E['scene'], E['shade_scene'])
     with open(os.path.join(SKIN, 'region.txt'), 'w', newline='\r\n') as f:
         f.write(region_txt)
+    rmask = masks['Normal']
 
     # ---- readme inside the skin
     with open(os.path.join(SKIN, 'readme.txt'), 'w', newline='\r\n') as f:
@@ -330,6 +348,7 @@ def build():
     say(f'cursors: {cursors.build_cursors(SKIN, PREV)} written')
     package()
     previews(R, main, rmask, tb, cb)
+    window_previews(main, tb, cb, masks, E, P, G)
     say(f'total {time.time() - T:.1f}s')
 
 
@@ -342,7 +361,9 @@ def cap_glyph(sc, name, bx, by, pressed):
         m = sc.rect(bx + 2.2, by + 2.2, bx + 6.8, by + 3.6, mat=mw.IRON, height=0.8, mode='carve', profile='flat')
         return m | sc.rect(bx + 2.2, by + 5.4, bx + 6.8, by + 6.8, mat=mw.IRON, height=0.8, mode='carve', profile='flat')
     if name == 'unshade':
-        return sc._mask(lambda d, s: d.rectangle([s(bx + 2.2), s(by + 2.2), s(bx + 6.8), s(by + 6.8)], outline=255, width=int(s(1.2))), 2)
+        m = sc._mask(lambda d, s: d.rectangle([s(bx + 2.0), s(by + 2.0), s(bx + 7.0), s(by + 7.0)], outline=255, width=int(s(1.4))), 2)
+        sc.shape(m, mat=mw.IRON, height=0.8, mode='carve', profile='flat')
+        return m
     m = sc.stroke([(bx + 2.4, by + 2.4), (bx + 6.6, by + 6.6)], 1.3, mat=mw.IRON, height=0.8, mode='carve', profile='flat')
     return m | sc.stroke([(bx + 6.6, by + 2.4), (bx + 2.4, by + 6.6)], 1.3, mat=mw.IRON, height=0.8, mode='carve', profile='flat')
 
@@ -350,8 +371,11 @@ def cap_glyph(sc, name, bx, by, pressed):
 def shade_bar(tb, glass):
     """Window-shade title bars (active / inactive), the unshade button (normal + pressed),
     the mini seek track and its thumbs."""
+    active_scene = None
     for row, active, pressed in ((29, True, False), (42, False, False), (None, True, True)):
         sc = Scene(275, 14, seed=11)
+        if active and not pressed:
+            active_scene = sc
         sc.tube([(2, 7.5), (272, 7.5)], 1.5, mat=mw.SINEW, flat=0.9)
         for x in (20, 31, 42, 53, 64):
             mw.vertebra(sc, x, 7.4, lean=1.4, scale=0.82)
@@ -389,50 +413,83 @@ def shade_bar(tb, glass):
                     p[1, yy] = (255, 84, 60) if 2 <= yy <= 4 else (150, 40, 30)
                     p[0, yy] = p[2, yy] = (110, 30, 24) if 2 <= yy <= 4 else glass
                 tb.paste(th, (sx, 36))
+    return active_scene
 
 
-def make_regions(scene, tb):
-    s = SCALE
-    cov = (scene.mat != 0).reshape(116, s, 275, s).mean(axis=(1, 3))
-    mask = cov >= 0.5
+def clutter_letters(im, ox, oy, pressed, only=None):
+    """Engrave O A I D V on the clutterbar studs. (ox, oy) is where `im` sits in the window."""
+    for k, (x, y, w, h) in mw.CLUTTER.items():
+        if only and k != only:
+            continue
+        ch = k.upper()
+        gw = len(font.G[ch][0])
+        tx = x + (w - gw) // 2 - ox
+        ty = y + (h - 5) // 2 - oy
+        font.draw_text(im, tx, ty, ch, (255, 120, 96) if pressed else (178, 174, 158))
+
+
+def region_mask(sc, functional, min_speck=12):
+    """Window shape from the rendered geometry: anything that isn't void, cleaned,
+    with every functional rect forced fully visible."""
     from scipy import ndimage
+    cov = bw.mat_mask(sc)
+    mask = cov >= 0.5
     mask = ndimage.binary_closing(mask, structure=np.ones((3, 3))) | mask
     mask = ndimage.binary_opening(mask, structure=np.ones((2, 2))) | (cov >= 0.85)
-    # every functional rect must be fully visible and clickable
-    fr = [(6, 3, 9, 9), (244, 3, 29, 9), (10, 22, 8, 43), (24, 43, 76, 16), (36, 26, 64, 13), (26, 28, 9, 9),
-          (111, 27, 154, 6), (111, 43, 15, 6), (156, 43, 10, 6), mw.MONO, mw.STEREO, mw.VOL, mw.BAL, mw.EQB, mw.PLB,
-          mw.SEEK, mw.SHUF, mw.REP] + list(mw.BTN.values())
-    for x, y, w, h in fr:
+    for x, y, w, h in functional:
         mask[y:y + h, x:x + w] = True
-    # drop specks
     lab, n = ndimage.label(mask)
     sizes = ndimage.sum(mask, lab, range(1, n + 1))
     for i, sz in enumerate(sizes, 1):
-        if sz < 12:
+        if sz < min_speck:
             mask[lab == i] = False
+    return mask
+
+
+def region_section(name, mask, functional):
     exact = regions.region_polys(mask)
-    polys = regions.region_polys(mask, eps=0.9)
+    for eps in (0.9, 0.6, 0.4):          # loosest simplification that keeps every control inside
+        polys = regions.region_polys(mask, eps=eps)
+        back = regions.rasterize(polys, mask.shape)
+        if all(back[r[1]:r[1] + r[3], r[0]:r[0] + r[2]].all() for r in functional):
+            break
     e_alt = int((regions.rasterize(exact, mask.shape) != mask).sum())
     back = regions.rasterize(polys, mask.shape)
     diff = int((back != mask).sum())
     diff_w = int((regions.rasterize(polys, mask.shape, 'winding') != back).sum())
     npts = sum(len(p) for p in polys)
-    say(f'region [Normal]: exact trace {sum(len(p) for p in exact)} pts / {e_alt} px off; '
+    say(f'region [{name}] eps {eps}: exact trace {sum(len(p) for p in exact)} pts / {e_alt} px off; '
         f'simplified {len(polys)} polygons, {npts} points, {diff} px off the mask, '
         f'alternate-vs-winding difference {diff_w} px, {int((~back).sum())} transparent px')
-    lost = [r for r in fr if not back[r[1]:r[1] + r[3], r[0]:r[0] + r[2]].all()]
+    lost = [r for r in functional if not back[r[1]:r[1] + r[3], r[0]:r[0] + r[2]].all()]
     if lost:
-        say(f'WARNING simplified region clips functional rects {lost}; using exact trace')
+        say(f'WARNING [{name}] simplified region clips functional rects {lost}; using exact trace')
         polys, back = exact, regions.rasterize(exact, mask.shape)
     else:
-        say('region check: every functional rect is fully inside the region')
-    mask = back   # preview exactly what the polygons produce
-    Image.fromarray((mask * 255).astype(np.uint8)).resize((275 * 3, 116 * 3), Image.NEAREST).save(os.path.join(PREV, 'region_mask_3x.png'))
-    shade = [(0, 0, 275, 14)]
+        say(f'region check [{name}]: every functional rect is fully inside')
+    return regions.section(name, polys), back
+
+
+def make_regions(main_scene, shade_scene, eq_scene, eq_shade_scene):
+    import eq_window as eqw
+    main_fr = [(6, 3, 9, 9), (244, 3, 29, 9), (10, 22, 8, 43), (24, 43, 76, 16), (36, 26, 64, 13), (26, 28, 9, 9),
+               (111, 27, 154, 6), (111, 43, 15, 6), (156, 43, 10, 6), mw.MONO, mw.STEREO, mw.VOL, mw.BAL, mw.EQB, mw.PLB,
+               mw.SEEK, mw.SHUF, mw.REP] + list(mw.BTN.values())
+    shade_fr = [(6, 3, 9, 9), (244, 3, 29, 9), (79, 4, 39, 7), (125, 4, 37, 8), (168, 2, 48, 10), (226, 4, 17, 7)]
+    eq_fr = [(254, 3, 9, 9), (264, 3, 9, 9), eqw.ON_BTN, eqw.AUTO_BTN, eqw.PRESETS, eqw.GRAPH,
+             (eqw.PREAMP_X, eqw.SLIDER_Y, 14, 63)] + [(x, eqw.SLIDER_Y, 14, 63) for x in eqw.BAND_X]
+    eqs_fr = [(254, 3, 9, 9), (264, 3, 9, 9), (61, 4, 97, 7), (164, 4, 43, 7)]
     txt = ('; OSSUARY VOX IX window shapes, generated by scripts/build.py from the rendered geometry.\n'
            '; Polygons never overlap (holes are split along vertical seams).\n')
-    txt += regions.section('Normal', polys)
-    return txt, mask
+    masks = {}
+    for name, sc, frs in (('Normal', main_scene, main_fr), ('WindowShade', shade_scene, shade_fr),
+                          ('Equalizer', eq_scene, eq_fr), ('EqualizerWS', eq_shade_scene, eqs_fr)):
+        t, back = region_section(name, region_mask(sc, frs), frs)
+        txt += t
+        masks[name] = back
+    m = masks['Normal']
+    Image.fromarray((m * 255).astype(np.uint8)).resize((275 * 3, 116 * 3), Image.NEAREST).save(os.path.join(PREV, 'region_mask_3x.png'))
+    return txt, masks
 
 
 def package():
@@ -463,6 +520,53 @@ def previews(R, main, rmask, tb, cb):
     out.save(os.path.join(PREV, 'main_composite_1x.png'))
     out.resize((275 * 3, 116 * 3), Image.NEAREST).save(os.path.join(PREV, 'main_composite_3x.png'))
     main.resize((275 * 3, 116 * 3), Image.NEAREST).save(os.path.join(PREV, 'main_bmp_3x.png'))
+
+
+def window_previews(main, tb, cb, masks, E, P, G):
+    """All windows docked the way they sit on screen: main, equalizer, playlist, plus a
+    generic plugin window, each clipped by its region over a desktop checkerboard."""
+    def checker(w, h):
+        bg = Image.new('RGB', (w, h), (58, 110, 165))
+        p = bg.load()
+        for y in range(h):
+            for x in range(w):
+                if ((x // 8) + (y // 8)) % 2:
+                    p[x, y] = (48, 96, 150)
+        return bg
+    comp = main.copy()
+    comp.paste(tb.crop((27, 0, 302, 14)), (0, 0))
+    for name, (x, y, w, h) in mw.BTN.items():
+        sx = {'prev': 0, 'play': 23, 'pause': 46, 'stop': 69, 'next': 92, 'eject': 114}[name]
+        comp.paste(cb.crop((sx, 0, sx + w, h)), (x, y))
+    eqc = E['bg'].copy()
+    eqc.paste(E['title'], (0, 0))
+    sheet = E['eqmain']
+    import eq_window as eqw
+    eqc.paste(sheet.crop((69, 119, 95, 131)), eqw.ON_BTN[:2])          # EQ on
+    eqc.paste(sheet.crop((36, 119, 68, 131)), eqw.AUTO_BTN[:2])
+    eqc.paste(sheet.crop((224, 164, 268, 176)), eqw.PRESETS[:2])
+    eqc.paste(sheet.crop((0, 294, 113, 313)), eqw.GRAPH[:2])
+    levels = [14, 22, 19, 16, 13, 11, 9, 12, 15, 18, 20]
+    for x, k in zip([eqw.PREAMP_X] + eqw.BAND_X, levels):
+        fx, fy = 13 + (k % 14) * 15, 164 + (k // 14) * 65
+        eqc.paste(sheet.crop((fx, fy, fx + 14, fy + 63)), (x, eqw.SLIDER_Y))
+        ty = int(round(eqw.thumb_center_y(k) - 5.5))
+        eqc.paste(sheet.crop((0, 164, 11, 175)), (x + 1, ty))
+    plc = bw.assemble_playlist(P['pledit'], 275, 232)
+    gen = bw.assemble_gen(G['gen'], 275, 116, 'BIG CLOCK')
+    H = 116 + 116 + 232
+    out = checker(275 * 2 + 10, H)
+    out.paste(Image.composite(comp, checker(275, 116), Image.fromarray((masks['Normal'] * 255).astype(np.uint8))), (0, 0))
+    out.paste(Image.composite(eqc, checker(275, 116), Image.fromarray((masks['Equalizer'] * 255).astype(np.uint8))), (0, 116))
+    out.paste(plc, (0, 232))
+    out.paste(gen, (285, 0))
+    out.paste(bw.assemble_playlist(P['pledit'], 275, 116 + 29, active=False), (285, 116 + 10))
+    out.save(os.path.join(PREV, 'windows_1x.png'))
+    out.resize((out.width * 2, out.height * 2), Image.NEAREST).save(os.path.join(PREV, 'windows_2x.png'))
+    for name in ('eqmain', 'eq_ex'):
+        E[name].resize((E[name].width * 3, E[name].height * 3), Image.NEAREST).save(os.path.join(PREV, f'{name}_3x.png'))
+    P['pledit'].resize((280 * 3, 186 * 3), Image.NEAREST).save(os.path.join(PREV, 'pledit_3x.png'))
+    G['gen'].resize((194 * 3, 109 * 3), Image.NEAREST).save(os.path.join(PREV, 'gen_3x.png'))
 
 
 if __name__ == '__main__':
