@@ -624,6 +624,9 @@ def patch_frame(xml_dir, k):
     # everything hung below the old 18px header moves down with it (frame body, menubars, client areas)
     t = re.sub(tag, shift_down, t, flags=re.S)
     t = re.sub(tag, title_item, t, flags=re.S)
+    # generic windows (Big Clock and other plugin windows) place their content from the frame
+    # script's param "x,y,w,h"; push it below the taller header or it covers the title buttons
+    t = re.sub(r'param="6,23,-12,-(\d+),', lambda m: f'param="6,{23 + extra},-12,-{int(m.group(1)) + extra},', t)
     open(fn, 'w', encoding='utf-8').write(t)
     for f, g in (('pledit-normal.xml', 'pl'), ('ml-normal.xml', 'ml')):
         fn = os.path.join(xml_dir, 'xml', f)
