@@ -69,10 +69,19 @@ Rules:
 
 ## Themes
 
+### ★ Main skin: [VESPERTINE](themes/02-vespertine/)
+
+[![VESPERTINE, a bat-wing gothic player](themes/02-vespertine/previews/player_2x.png)](themes/02-vespertine/)
+
+My favourite, and the one to try first: a bat-wing gothic reliquary in black iron, gold and crimson.
+
+### All skins
+
 | # | Theme | Status | |
 |---|---|---|---|
-| 01 | [OSSUARY VOX IX](themes/01-ossuary-vox/) | All windows: main, EQ, playlist, plugin, video, cursors | A reliquary receiver from a bone chapel, built to hear voices in the static |
-| 02 | [VESPERTINE](themes/02-vespertine/) | Freeform modern skin (WACUP / Winamp 5): shaped player with EQ, shade mode, painted playlist, library and plugin frames, cursors | A bat-wing gothic reliquary in black iron, gold and crimson |
+| 01 | [OSSUARY VOX IX](themes/01-ossuary-vox/) | All windows: main, EQ, playlist, plugin, video, cursors | Bone keys on dark iron: a clear, ordinary Winamp layout with skulls |
+| 02 ★ | [VESPERTINE](themes/02-vespertine/) | Freeform modern skin (WACUP / Winamp 5): shaped player with EQ, shade mode, painted playlist, library and plugin frames, cursors | A bat-wing gothic reliquary in black iron, gold and crimson |
+| 03 | [HOMUNCULUS](themes/03-homunculus/) | Freeform modern skin (WACUP / Winamp 5) with a MAKI script: shaped head, album art, folding EQ and playlist arms, expressions that follow playback, eyes that react to the music, cursors | A synthetic head in acid green, chrome and translucent plastic |
 
 ## Repo layout
 
