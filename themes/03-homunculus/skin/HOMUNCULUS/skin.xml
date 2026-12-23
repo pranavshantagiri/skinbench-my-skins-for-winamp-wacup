@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<WasabiXML version="1.35">
+  <skininfo>
+    <version>1.0</version>
+    <name>HOMUNCULUS</name>
+    <comment>A synthetic head in acid green, chrome and translucent plastic. Its arms hold the equalizer and the playlist.</comment>
+    <author>cubert3</author>
+  </skininfo>
+
+  <include file="wm/xml/system-colors.xml"/>
+  <include file="wm/xml/player-elements.xml"/>
+  <include file="wm/standardframe/standardframe.xml"/>
+  <include file="wm/titlebar/titlebar.xml"/>
+  <include file="player.xml"/>
+  <include file="wm/xml/pledit.xml"/>
+  <include file="wm/xml/ml.xml"/>
+  <include file="wm/xml/vis.xml"/>
+  <include file="wm/xml/video.xml"/>
+  <include file="wm/xml/albumart.xml"/>
+  <include file="wm/xml/notifier.xml"/>
+  <include file="wm/about/about.xml"/>
+  <include file="wm/xml/tooltips.xml"/>
+</WasabiXML>

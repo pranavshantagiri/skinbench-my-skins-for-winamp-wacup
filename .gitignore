@@ -12,3 +12,8 @@ __pycache__/
 # VESPERTINE: recoloured copies of WACUP's bundled Winamp Modern frames are generated at build time
 themes/02-vespertine/skin/VESPERTINE/wm/
 themes/02-vespertine/dist/
+
+# HOMUNCULUS: same as VESPERTINE, the recoloured Winamp Modern copy and the .wal that contains it are generated
+themes/03-homunculus/skin/HOMUNCULUS/wm/
+themes/03-homunculus/dist/
+themes/03-homunculus/tests/out/
