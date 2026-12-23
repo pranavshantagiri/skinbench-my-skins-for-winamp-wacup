@@ -1,5 +1,4 @@
 OSSUARY VOX IX
-Reliquary receiver of the Ordo Telemetriae, 1974.
-Built for listening to the voices in the static. It also plays your music.
+Bone keys on dark iron, green for the signal, red for anything switched on.
 
-Classic skin for WACUP / Winamp 2.x. Best with the oscilloscope visualizer in Lines mode.
+Classic skin for WACUP / Winamp 2.x.

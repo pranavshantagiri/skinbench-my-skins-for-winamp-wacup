@@ -1,5 +1,17 @@
 # Working notes: OSSUARY VOX IX
 
+## Redraw (2026-12-24, current version)
+- **Why:** the first version was rendered as textured 3D relief at 8x and shrunk to 275x116. It came out muddy, labels were clipped, and controls were hard to recognise.
+- **Now:** everything is drawn at native size with a small flat palette. Rules: bone = clickable, green = signal, red = on or pressed.
+- **Names:** the windows are called EQUALIZER, PLAYLIST and VIDEO instead of the Latin titles.
+- **Shape:** plain windows with slightly rounded corners; no irregular region.
+- **Playlist font is Arial:** WACUP also prints the small playlist times in this font, and Segoe UI is too tall for that slot and gets clipped.
+- **Checked:** previewer lint (0 errors, 0 warnings), previewer screenshots (playing, pressed, collapsed), and captures from real WACUP of the main window, equalizer, playlist and Big Clock.
+- **Not checked in WACUP:** collapsed bars, pop-up menus, media library, video window.
+
+The rest of this file is about the first version. Its WACUP findings still hold; its art and script descriptions apply to `scripts/legacy_relief/`.
+
+
 These notes keep the decisions, discoveries, progress and open work in one place, so any session can pick the project up.
 
 ## Identity (decided)

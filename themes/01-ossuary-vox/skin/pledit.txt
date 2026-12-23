@@ -1,8 +1,8 @@
 [Text]
-Normal=#C4F2DC
-Current=#FF6A55
-NormalBG=#07090A
-SelectedBG=#3A1418
-Font=Segoe UI
-mbBG=#07090A
-mbFG=#C4F2DC
+Normal=#A0F4C8
+Current=#F6F0DE
+NormalBG=#090F0D
+SelectedBG=#6E241B
+Font=Arial
+mbBG=#090F0D
+mbFG=#A0F4C8
